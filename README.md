@@ -53,7 +53,7 @@ pip install pandastock-mcp
 升级：`pip install --upgrade pandastock-mcp` · 详见 `mcp/config_example.json`
 
 > 📞 **接口咨询 / 专属 key 申请**：加微信 `onestock188` 或 `pandastock888`
-> 📅 最后更新：2026-11-23
+> 📅 最后更新：2026-11-30
 >
 > 🇨🇳 **国内直连（无需梯子）**：https://gitee.com/nutou123/pandastocksdk
 
@@ -62,7 +62,7 @@ pip install pandastock-mcp
 - **免注册试用**：公共测试账号装完即可调用，先验证再申请专属 key
 - **实时快照（请求/响应）**：4 个 CurReal 主题通过请求获取 A 股实时行情 / 指数 / 概念 / 行业，无需订阅
 - **AI 选股**：`get_ch_select_stock()` 等 AI 选股接口
-- **22 个开放接口**：全部为请求/响应接口；服务端共 **210 个接口**覆盖全量数据（完整清单见 [INTERFACES.md](INTERFACES.md)）
+- **22 个开放接口**：全部为请求/响应接口；服务端目录共 **224 个条目（210 个独立接口）**覆盖全量数据（完整清单见 [INTERFACES.md](INTERFACES.md)）
 - **MCP ready**：本地 stdio MCP Server 暴露 22 个工具，Claude / Cursor / OpenClaw 直接调用
 
 ## 📡 实时快照（请求/响应）
@@ -97,7 +97,7 @@ print(ps.get_ch_industry_real())
 
 - 初始化示例：`PandaStock(phone="pandastock", nid="pandastock")`（与专属账号同一套服务端鉴权，仅配额不同）
 
-## 🔑 测试账号可调用的 22 个接口（服务端共 210 个，完整清单 + 返回字段见 INTERFACES.md）
+## 🔑 测试账号可调用的 22 个接口（服务端目录共 224 条，完整清单 + 返回字段见 INTERFACES.md）
 
 接口按成本/价值分档，客户端不含限制逻辑，鉴权/配额/频率/分级全部在服务端（NATS 网关）执行。
 
@@ -128,9 +128,9 @@ print(ps.get_ch_industry_real())
 | chAllMarketBearCompare | `get_ch_all_market_bear_compare()` | 全市场多空对比 |
 | chDdxStockData | `get_ch_stock_ddx_data(code)` | 个股 DDX |
 
-> 服务端共 **210 个接口**，完整清单（含「是否可测试」+ **每个接口返回的字段明细**）见 [`INTERFACES.md`](INTERFACES.md)（「接口返回字段详情」一节）。上表 22 个为已对公开 key 开放的请求接口。
+> 服务端目录共 **224 个条目（210 个独立接口）**，完整清单（含「是否可测试」+ **每个接口返回的字段明细**）见 [`INTERFACES.md`](INTERFACES.md)（「接口返回字段详情」一节）。上表 22 个为已对公开 key 开放的请求接口。
 
-## 全部 210 个接口一览（测试账号可调用标记）
+## 全部 224 个接口条目一览（测试账号可调用标记）
 
 > 完整返回字段见 [`INTERFACES.md`](INTERFACES.md) 的「接口返回字段详情」。标 ✅ 可调用 的即上方 22 个公开测试账号可调用接口；其余需专属 key 后使用。
 
@@ -314,6 +314,20 @@ print(ps.get_ch_industry_real())
 | 可转债 | 订阅可转债实时行情通道 | `subscribe_ch_kzz_stock_real` | — |
 | 可转债 | 获取可转债实时行情 | `get_ch_kzz_cur_real` | — |
 | 可转债 | 获取可转债列表 | `get_ch_kzz_stock` | — |
+| 可转债 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — |
+| 可转债 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — |
+| 可转债 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — |
+| 可转债 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — |
+| 可转债 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — |
+| 可转债 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — |
+| 可转债 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — |
+| 可转债 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — |
+| 可转债 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — |
+| 可转债 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — |
+| 可转债 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — |
+| 可转债 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — |
+| 可转债 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — |
+| 可转债 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — |
 | ETF | 获取ETF基金列表 | `get_ch_etf_stock_list` | — |
 | ETF | 获取ETF实时行情 | `get_ch_etf_real` | — |
 | ETF | 获取ETF日K线 | `get_ch_etf_day_k` | — |
@@ -346,6 +360,7 @@ print(ps.get_ch_industry_real())
 | 美股行情 | 获取美股个股实时行情 | `get_us_stock_real` | — |
 | 美股行情 | 订阅美股指数实时行情通道 | `subscribe_us_market_real` | — |
 | 美股行情 | 订阅美股个股实时行情通道 | `subscribe_us_stock_real` | — |
+
 
 
 ## Tools

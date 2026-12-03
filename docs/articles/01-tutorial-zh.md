@@ -49,7 +49,7 @@ AI 自己就会：
 
 [PandaStock](https://github.com/D-Asce/pandastocksdk) 是一个把 A 股数据
 包装成 MCP 服务的项目。它背后是 NATS 推送的实时数据通道，对外暴露
-**22 个开放接口**（服务端共 210 个接口），覆盖：
+**22 个开放接口**（服务端目录共 224 条，210 个独立接口），覆盖：
 
 | 能力 | 工具 | 说明 |
 |---|---|---|
@@ -139,7 +139,7 @@ AI 自动完成：调 `ChMarketFundFlow` → 排序 → 输出表格。**零代�
 - 仓库：https://github.com/D-Asce/pandastocksdk
 - 安装：`pip install pandastock-mcp`
 - 测试账号：`phone=pandastock` / `nid=pandastock`
-- 接口清单：仓库 `INTERFACES.md`（210 个接口）
+- 接口清单：仓库 `INTERFACES.md`（224 条目录 / 210 个独立接口）
 
 **如果你觉得有用，欢迎在仓库点个 star，或者把你的使用场景告诉我 —— 22 个开放接口远没用满，你的需求就是下一步开发的方向。**
 
