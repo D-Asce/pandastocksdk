@@ -1,4 +1,4 @@
-# pandaData — A 股实时数据 SDK + MCP Server
+# pandaData（PandaStock）— A 股实时数据 SDK + MCP Server
 
 <!-- mcp-name: io.github.D-Asce/pandastocksdk -->
 
@@ -6,9 +6,12 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-> **A 股数据 API + AI 选股 · 开源客户端**
+> **A 股股票数据接口 / 实时行情 / 资金流 / Level-2 逐笔 / 历史 K 线 / 财务数据 · Python SDK + MCP Server**
+>
+> A-share realtime market data API & MCP server（stock data interface, Level-2, fund flow, quant）。
 >
 > 基于 **NATS** 的 A 股实时数据通道 —— 行情、Level2、DDX 大单、资金流、选股信号**主动推给你**，不是让你轮询 REST。
+> 免注册测试账号，`pip install pandastock-mcp` 即用；服务端目录 224 条（210 个独立接口），覆盖 A 股 / 港股 / 美股。
 
 ## ⚡ 30 秒上手
 

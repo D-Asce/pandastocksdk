@@ -1,0 +1,34 @@
+# PandaStock (pandaData)
+
+> A股实时行情 / 资金流 / Level-2 / 历史 K 线 / 财务数据接口 + MCP Server。Python SDK，免注册测试账号。
+> A-share realtime market data API and MCP server for China stock market data.
+
+## 是什么
+
+PandaStock（pandaData）提供基于 NATS 的 A 股实时数据通道，覆盖行情、Level2 逐笔、
+DDX 大单、资金流、板块、指数、财务、新闻资讯、宏观、可转债、ETF，以及港股、美股行情。
+同时提供 Python SDK 和 MCP Server 两种接入方式。
+
+## 关键事实
+
+- 服务端目录：224 条（210 个独立接口；14 个 Level2 接口跨分类挂载）
+- 类型：request 189 / subscribe 34 / data 1（按目录条目）
+- 免注册开放的接口：22 个，公共测试账号 `phone="pandastock"` / `nid="pandastock"`
+- 覆盖市场：中国 A 股、香港、美国
+- 数据源 schema：`pandastock.api.v3`
+- Python 模块：`panda_stock`，入口类 `PandaStock`
+- PyPI 包名：`pandastock-mcp`（注意不是 `pandastock`）
+- License：MIT
+
+## 安装
+
+```bash
+pip install pandastock-mcp
+```
+
+## 链接
+
+- GitHub: https://github.com/D-Asce/pandastocksdk
+- Gitee（国内直连）: https://gitee.com/nutou123/pandastocksdk
+- PyPI: https://pypi.org/project/pandastock-mcp/
+- 接口目录与返回字段: INTERFACES.md
