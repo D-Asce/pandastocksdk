@@ -1,4 +1,4 @@
-# pandaData（PandaStock）— A 股实时数据 SDK + MCP Server
+# pandaData（PandaStock）— A 股数据应用研究
 
 <!-- mcp-name: io.github.D-Asce/pandastocksdk -->
 
@@ -6,16 +6,63 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-> **A 股股票数据接口 / 实时行情 / 资金流 / Level-2 逐笔 / 历史 K 线 / 财务数据 · Python SDK + MCP Server**
+> **这个仓库在研究一个问题：拿到 A 股的完整数据之后，能做出什么？**
 >
-> A-share realtime market data API & MCP server（stock data interface, Level-2, fund flow, quant）。
->
-> 基于 **NATS** 的 A 股实时数据通道 —— 行情、Level2、DDX 大单、资金流、选股信号**主动推给你**，不是让你轮询 REST。
-> 免注册测试账号，`pip install pandastock-mcp` 即用；服务端目录 224 条（210 个独立接口），覆盖 A 股 / 港股 / 美股。
+> 我们把 A 股市场能公开获取的数据整理成一套可持续更新的数据集——从分钟级行情、五档盘口，到逐笔委托还原、资金流、龙虎榜、财务报表，覆盖 A 股 / 港股 / 美股，并持续探讨这些数据在盯盘、研究与策略验证中的用法。
 
-## ⚡ 30 秒上手
+---
 
-**免注册**：内置公共测试账号，装完直接跑，无需申请。
+## 一、为什么做这件事
+
+做量化研究或行情工具的人，大多被两个问题卡住过：
+
+1. **数据从哪来**——行情快照好找，但 Level-2 逐笔、委托队列、筹码分布、龙虎榜这类"深度数据"散落在各个平台，口径不一、格式各异；
+2. **数据怎么用**——拿到了原始数据，距离"能回答一个具体问题"还差字段语义、更新频率、量纲这些细节。
+
+这个仓库把这两件事一起做：整理**一套口径统一的数据**，并记录**每一项数据能回答什么问题**。
+
+## 二、数据覆盖了什么
+
+按「数据 → 能回答的问题」来组织，而不是按接口：
+
+| 数据 | 能回答什么问题 |
+|---|---|
+| **实时行情快照** | 现在的价格、涨跌、五档盘口挂单、量比、委比——用于盘中盯盘与异动监控 |
+| **历史 K 线（日/周/月，前复权/后复权/不复权）** | 过去的走势与收益率——用于回测、均线/动量类研究 |
+| **分钟级数据（1/5/15/30/60 分钟）** | 日内的节奏与量价配合——用于日内策略与微观结构分析 |
+| **逐笔还原** | 每笔成交两端委托单的完整信息（委托号/价/量）——用于拆单识别、扫单识别、委托生命周期还原 |
+| **逐笔委托** | 全市场每一笔委托的挂出与撤销——用于订单流分析、挂撤单行为研究 |
+| **竞价数据** | 集合竞价阶段的匹配价、未匹配量、买卖档位——用于开盘定价研究与竞价异动监控 |
+| **千档盘口** | 极深档位的挂单结构——用于大单行为与盘口压力研究 |
+| **资金流** | 大中小单的净流入流出、主力动向——用于资金面研究、主力行为分析 |
+| **DDX / 大单** | 大单动向与连续性——用于主力跟踪 |
+| **板块与指数** | 概念/行业板块行情、指数成分权重、涨跌停统计、龙虎榜——用于市场情绪与风格研究 |
+| **财务数据** | 利润表、资产负债表、现金流、核心指标（多数据源对照）——用于基本面筛选与估值研究 |
+| **资讯与快讯** | 重点新闻、国内外要闻、财经快讯——用于事件驱动研究 |
+| **宏观与特色数据** | GDP、PMI、用电量、1 分钟历史数据——用于择时与长期研究 |
+| **港股 / 美股** | 海外市场的行情、K 线、财务——用于跨市场比较 |
+
+## 三、已探讨的数据应用方向
+
+以下主题在这个仓库（及配套文章）中有展开：
+
+- **盯盘**：用五档盘口 + 委比 + 量比做异动监控；用逐笔还原识别扫单与虚假挂单
+- **数据研究**：复权方式对收益率计算的影响；资金流数据的时效性边界；龙虎榜数据口径
+- **策略验证**：用历史 K 线 + 分钟数据搭建回测数据集；用订单流数据验证大单拆分假设
+- **数据工程**：`id` 序号做数据完整性校验；高频数据的最小字段集落库；断点续传
+
+配套文章见 [`docs/articles/`](docs/articles/)，如：
+
+| 文章 | 内容 |
+|---|---|
+| [行情数据用推送还是轮询？附可运行压测脚本](docs/articles/04-推送vs轮询-zh.md) | 延迟量化方法 + 可复现 benchmark |
+| [为什么 A 股数据用 NATS 推送而不是 REST 轮询](docs/articles/02-why-nats-zh.md) | 实时数据架构的差异与取舍 |
+| [数据平台全景：三种接入方式](docs/articles/05-数据平台全景-zh.md) | 数据能力地图与接入对比 |
+| [用 Claude / Cursor 做数据研究](docs/articles/01-tutorial-zh.md) | 把数据接进 AI 工具辅助分析 |
+
+## 四、怎么拿到这些数据
+
+提供 Python 客户端（MIT 开源），支持两种用法——脚本调用，或接入 Claude / Cursor 等 AI 工具辅助研究：
 
 ```bash
 pip install pandastock-mcp
@@ -24,411 +71,26 @@ pip install pandastock-mcp
 ```python
 from panda_stock import PandaStock
 
-# 公共测试账号（配额说明见下方「公共测试账号」）
-ps = PandaStock(phone="pandastock", nid="pandastock")
+ps = PandaStock(phone="pandastock", nid="pandastock")   # 免注册测试账号
 ps.connect_server()
 
-print(ps.get_ch_stock())                  # 全市场股票列表
-print(ps.get_ch_one_stock_real("600519")) # 单只实时行情
-print(ps.get_ch_select_stock())           # AI 选股
+ps.get_ch_stock()                    # 全市场股票列表
+ps.get_ch_one_stock_real("600519")   # 单只实时行情
+ps.get_ch_stock_front_day_history("600519")  # 前复权日线
 ```
 
-## 🤖 MCP 接入（Claude / Cursor / OpenClaw）
+- 公共测试账号**按 IP 限频**，适合评估；正式使用请获取专属账号（微信：`onestock188` / `pandastock888`）
+- 国内直连（无需梯子）：https://gitee.com/nutou123/pandastocksdk
 
-```bash
-pip install pandastock-mcp
-```
+## 五、完整数据目录
 
-```json
-{
-  "mcpServers": {
-    "panda-stock": {
-      "command": "pandastock-mcp",
-      "env": {
-        "PANDA_PHONE": "pandastock",
-        "PANDA_NID": "pandastock"
-      }
-    }
-  }
-}
-```
+全部数据项的名称与返回字段明细（210 个独立数据源）见 [`INTERFACES.md`](INTERFACES.md)；
+本 README 只讲「每类数据有什么用」，字段级细节不再重复。
 
-升级：`pip install --upgrade pandastock-mcp` · 详见 `mcp/config_example.json`
-
-> 📞 **接口咨询 / 专属 key 申请**：加微信 `onestock188` 或 `pandastock888`
-> 📅 最后更新：2026-11-30
->
-> 🇨🇳 **国内直连（无需梯子）**：https://gitee.com/nutou123/pandastocksdk
-
-## ✨ 特性
-
-- **免注册试用**：公共测试账号装完即可调用，先验证再申请专属 key
-- **实时快照（请求/响应）**：4 个 CurReal 主题通过请求获取 A 股实时行情 / 指数 / 概念 / 行业，无需订阅
-- **AI 选股**：`get_ch_select_stock()` 等 AI 选股接口
-- **22 个开放接口**：全部为请求/响应接口；服务端目录共 **224 个条目（210 个独立接口）**覆盖全量数据（完整清单见 [INTERFACES.md](INTERFACES.md)）
-- **MCP ready**：本地 stdio MCP Server 暴露 22 个工具，Claude / Cursor / OpenClaw 直接调用
-
-## 📡 实时快照（请求/响应）
-
-4 个 CurReal 主题通过请求方式获取实时快照，无需订阅：
-
-```python
-# A股实时行情
-print(ps.get_ch_stock_real())
-
-# 指数实时
-print(ps.get_ch_market_real())
-
-# 概念板块实时
-print(ps.get_ch_concept_real())
-
-# 行业板块实时
-print(ps.get_ch_industry_real())
-```
-
-## 🎁 公共测试账号
-
-> 开放一个**公共测试账号**，无需申请即可直接试玩：
-
-| 字段 | 值 |
-|---|---|
-| phone | `pandastock` |
-| nid | `pandastock` |
-
-> 公共账号**按来源 IP 限频、限接口、含全局日上限**，仅供评估试玩。
-> 正式 / 高频 / 全量接口，请申请**专属 phone/nid**：加微信 onestock188 或 pandastock888
-
-- 初始化示例：`PandaStock(phone="pandastock", nid="pandastock")`（与专属账号同一套服务端鉴权，仅配额不同）
-
-## 🔑 测试账号可调用的 22 个接口（服务端目录共 224 条，完整清单 + 返回字段见 INTERFACES.md）
-
-接口按成本/价值分档，客户端不含限制逻辑，鉴权/配额/频率/分级全部在服务端（NATS 网关）执行。
-
-**22 个请求/响应接口：**
-
-| 主题 | 方法 | 说明 |
-|---|---|---|
-| chStockList | `get_ch_stock()` | 股票列表 |
-| chConceptList | `get_ch_concept()` | 概念板块列表 |
-| chIndustryList | `get_ch_industry()` | 行业板块列表 |
-| ChStockCurReal | `get_ch_stock_real()` | A股实时快照 |
-| ChMarketCurReal | `get_ch_market_real()` | 指数实时快照 |
-| ChConceptCurReal | `get_ch_concept_real()` | 概念板块实时快照 |
-| ChIndustryCurReal | `get_ch_industry_real()` | 行业板块实时快照 |
-| ChOneStockReal | `get_ch_one_stock_real(code)` | 单只股票实时 |
-| chStockFrontDayHistory | `get_ch_stock_front_day_history(code)` | 个股前复权日线 |
-| chConceptDayHistory | `get_ch_concept_day_history(code)` | 概念日线 |
-| chIndustryDayHistory | `get_ch_industry_day_history(code)` | 行业日线 |
-| chStockMinuteHistory | `get_ch_stock_minute_history(code, minute, date)` | 分钟历史 |
-| ChMarketDayHistory | `get_ch_market_day_history(code)` | 指数日线 |
-| ChCoreNews | `get_core_new(date)` | 核心资讯 |
-| ChDomesticNews | `get_domestic_financial_news(date)` | 国内要闻 |
-| ChGlobalNews | `get_global_financial_news(date)` | 全球要闻 |
-| ChOptionNews | `get_options_news(date)` | 期权资讯 |
-| ChLimitUpDown | `get_ch_limit_up_down()` | 涨跌停统计 |
-| ChLhbData | `get_lhb_data(date)` | 龙虎榜 |
-| ChMarketFundFlow | `get_ch_market_fund_flow()` | 市场资金流 |
-| chAllMarketBearCompare | `get_ch_all_market_bear_compare()` | 全市场多空对比 |
-| chDdxStockData | `get_ch_stock_ddx_data(code)` | 个股 DDX |
-
-> 服务端目录共 **224 个条目（210 个独立接口）**，完整清单（含「是否可测试」+ **每个接口返回的字段明细**）见 [`INTERFACES.md`](INTERFACES.md)（「接口返回字段详情」一节）。上表 22 个为已对公开 key 开放的请求接口。
-
-## 全部 224 个接口条目一览（测试账号可调用标记）
-
-> 完整返回字段见 [`INTERFACES.md`](INTERFACES.md) 的「接口返回字段详情」。标 ✅ 可调用 的即上方 22 个公开测试账号可调用接口；其余需专属 key 后使用。
-
-| 分类 | 接口名称 | 方法(function) | 测试账号 |
-|---|---|---|---|
-| 个股数据 | 获取股票列表 | `get_ch_stock` | ✅ 可调用 |
-| 个股数据 | 每日ST股信息 | `get_ch_stock_st_history` | — |
-| 个股数据 | 订阅实时行情通道 | `subscribe_ch_stock_real` | — |
-| 个股数据 | 订阅北证个股实时行情 | `subscribe_ch_bj_stock_real` | — |
-| 个股数据 | 获取所有个股实时行情 | `get_ch_stock_real` | ✅ 可调用 |
-| 个股数据 | 获取单只个股实时行情 | `get_ch_one_stock_real` | ✅ 可调用 |
-| 个股数据 | 个股实时分钟K线 | `get_ch_stock_minute_real` | — |
-| 个股数据 | 历史分钟数据 | `get_ch_stock_minute_history` | ✅ 可调用 |
-| 个股数据 | 个股分时图 | `get_ch_stock_time_line` | — |
-| 个股数据 | 个股昨日分时图 | `get_ch_stock_time_line_yes` | — |
-| 个股数据 | 个股五日分时 | `get_ch_stock_five_days_time_line` | — |
-| 个股数据 | 个股竞价分时数据 | `get_ch_stock_auction_time_line` | — |
-| 个股数据 | 前复权日线 | `get_ch_stock_front_day_history` | ✅ 可调用 |
-| 个股数据 | 前复权周线 | `get_ch_stock_front_week_history` | — |
-| 个股数据 | 前复权月线 | `get_ch_stock_front_month_history` | — |
-| 个股数据 | 后复权日线 | `get_ch_stock_back_day_history` | — |
-| 个股数据 | 后复权周线 | `get_ch_stock_back_week_history` | — |
-| 个股数据 | 后复权月线 | `get_ch_stock_back_month_history` | — |
-| 个股数据 | 个股实时逐笔成交 | `get_ch_stock_transaction_real` | — |
-| 个股数据 | 历史分笔 | `get_ch_stock_transaction_history` | — |
-| 个股数据 | 十大股东 | `get_ch_stock_ten_holders` | — |
-| 个股数据 | 十大流通股东 | `get_ch_stock_ten_circulating_holders` | — |
-| 个股数据 | 股东人数历史 | `get_ch_stock_share_holder` | — |
-| 个股数据 | 个股除权除息历史 | `get_ch_stock_dividend_history` | — |
-| 个股数据 | 年度高送转/分红 | `get_ch_year_high_stock_dividend` | — |
-| 个股数据 | 年度解禁数据 | `get_ch_year_stock_lock_up` | — |
-| 个股数据 | 大宗交易历史 | `get_ch_stock_block_trading` | — |
-| 个股数据 | 增减持历史 | `get_ch_stock_inc_or_dec` | — |
-| 个股数据 | 个股股本变化历史 | `get_ch_stock_share_capital` | — |
-| 个股数据 | 个股一致行动人信息 | `get_ch_stock_pacs` | — |
-| 个股数据 | 个股公告 | `get_ch_stock_announce` | — |
-| 个股数据 | 个股研报 | `get_ch_stock_research_report` | — |
-| 个股数据 | 历史暗盘资金 | `get_ch_stock_dark_rank_history` | — |
-| 个股数据 | 个股资金流明细历史 | `get_ch_stock_fund_flow_detail_history` | — |
-| 个股数据 | 1日融资买入排行 | `get_ch_rz_buy_1_day` | — |
-| 个股数据 | 5日融资买入排行 | `get_ch_rz_buy_5_day` | — |
-| 个股数据 | 20日融资买入排行 | `get_ch_rz_buy_20_day` | — |
-| 个股数据 | 获取个股实时筹码峰数据 | `get_ch_stock_chip_data` | — |
-| 个股数据 | 日内实时暗盘资金 | `get_ch_stock_dark_rank` | — |
-| 个股数据 | 主力评分数据 | `get_ch_stock_primer_info` | — |
-| 个股数据 | 人气排名数据 | `get_ch_stock_attention_tank` | — |
-| 个股数据 | 个股资金流 | `get_ch_stock_fund_flow` | — |
-| 个股数据 | 不复权日线 | `get_ch_stock_none_day_history` | — |
-| 板块数据 | 获取概念板块列表 | `get_ch_concept` | ✅ 可调用 |
-| 板块数据 | 获取行业板块列表 | `get_ch_industry` | ✅ 可调用 |
-| 板块数据 | 订阅概念板块实时行情通道 | `subscribe_ch_concept_real` | — |
-| 板块数据 | 获取概念板块实时行情 | `get_ch_concept_real` | ✅ 可调用 |
-| 板块数据 | 订阅行业板块实时行情通道 | `subscribe_ch_industry_real` | — |
-| 板块数据 | 获取行业板块实时行情 | `get_ch_industry_real` | ✅ 可调用 |
-| 板块数据 | 概念板块日线 | `get_ch_concept_day_history` | ✅ 可调用 |
-| 板块数据 | 概念板块周线 | `get_ch_concept_week_history` | — |
-| 板块数据 | 概念板块月线 | `get_ch_concept_month_history` | — |
-| 板块数据 | 行业板块日线 | `get_ch_industry_day_history` | ✅ 可调用 |
-| 板块数据 | 行业板块周线 | `get_ch_industry_week_history` | — |
-| 板块数据 | 行业板块月线 | `get_ch_industry_month_history` | — |
-| 板块数据 | 获取A数据源概念板块列表 | `get_ch_sa_concept_list` | — |
-| 板块数据 | 获取A数据源概念板块实时行情 | `get_ch_sa_concept_real` | — |
-| 板块数据 | 获取A数据源概念板块日K线 | `get_ch_sa_concept_day_k` | — |
-| 板块数据 | 订阅A概念板块实时行情 | `subscribe_ch_sa_concept_real` | — |
-| 板块数据 | 获取A数据源行业板块列表 | `get_ch_sa_industry_list` | — |
-| 板块数据 | 获取A数据源行业板块实时行情 | `get_ch_sa_industry_real` | — |
-| 板块数据 | 获取A数据源行业板块日K线 | `get_ch_sa_industry_day_k` | — |
-| 板块数据 | 订阅A行业板块实时行情 | `subscribe_ch_sa_industry_real` | — |
-| 板块数据 | 订阅A概念板块实时资金流 | `subscribe_ch_sa_concept_money_flow` | — |
-| 板块数据 | 订阅A行业板块实时资金流 | `subscribe_ch_sa_industry_money_flow` | — |
-| 指数数据 | 指数日线 | `get_ch_market_day_history` | ✅ 可调用 |
-| 指数数据 | 指数周线 | `get_ch_market_week_history` | — |
-| 指数数据 | 指数月线 | `get_ch_market_month_history` | — |
-| 指数数据 | 沪深300成分股权重 | `get_ch_hs300_constituent_weight_history` | — |
-| 指数数据 | 上证50成分股权重 | `get_ch_sz50_constituent_weight_history` | — |
-| 指数数据 | 中证500成分股权重 | `get_ch_zz500_constituent_weight_history` | — |
-| 指数数据 | 中证1000成分股权重 | `get_ch_zz1000_constituent_weight_history` | — |
-| 指数数据 | 涨跌停数量历史 | `get_ch_limit_up_down` | ✅ 可调用 |
-| 指数数据 | 交易日涨跌分布时序数据 | `get_ch_zd_map_history` | — |
-| 指数数据 | 涨停股历史数据 | `get_ch_zt_stock_history` | — |
-| 指数数据 | 交易日涨停股信息 | `get_ch_lb_stock_history_history` | — |
-| 指数数据 | 龙虎榜数据 | `get_lhb_data` | ✅ 可调用 |
-| 指数数据 | 交易日涨跌停时序数据 | `get_ch_limit_up_down_history` | — |
-| 指数数据 | 上交所每日统计信息 | `get_sh_market_daily_info` | — |
-| 指数数据 | 上交所每周统计信息 | `get_sh_market_week_info` | — |
-| 指数数据 | 上交所每月统计信息 | `get_sh_market_month_info` | — |
-| 指数数据 | 交易日全天成交额数据 | `get_ch_market_amount_curve_history` | — |
-| 指数数据 | 全市场PE/PB 日数据历史 | `get_ch_market_pe_pb_day_history` | — |
-| 指数数据 | 全市场PE/PB 月数据历史 | `get_ch_market_pe_pb_month_history` | — |
-| 指数数据 | 市场每个交易日涨跌平数量 | `get_ch_day_zd_count_history` | — |
-| 指数数据 | 上证A股每个交易日涨跌平数量 | `get_ch_sh_day_zd_count_history` | — |
-| 指数数据 | 深圳A股每个交易日涨跌平数量 | `get_ch_sz_day_zd_count_history` | — |
-| 指数数据 | 创业板每个交易日涨跌平数量 | `get_ch_cyb_day_zd_count_history` | — |
-| 指数数据 | 科创板每个交易日涨跌平数量 | `get_ch_kcb_day_zd_count_history` | — |
-| 指数数据 | 北证每个交易日涨跌平数量 | `get_ch_bj_day_zd_count_history` | — |
-| 指数数据 | 市场每个交易周涨跌平数量 | `get_ch_week_zd_count_history` | — |
-| 指数数据 | 上证A股每个交易周涨跌平数量 | `get_ch_sh_week_zd_count_history` | — |
-| 指数数据 | 深圳A股每个交易周涨跌平数量 | `get_ch_sz_week_zd_count_history` | — |
-| 指数数据 | 创业板每个交易周涨跌平数量 | `get_ch_cyb_week_zd_count_history` | — |
-| 指数数据 | 科创板每个交易周涨跌平数量 | `get_ch_kcb_week_zd_count_history` | — |
-| 指数数据 | 北证每个交易周涨跌平数量 | `get_ch_bj_week_zd_count_history` | — |
-| 指数数据 | 市场每个交易月涨跌平数量 | `get_ch_month_zd_count_history` | — |
-| 指数数据 | 上证A股每个交易月涨跌平数量 | `get_ch_sh_month_zd_count_history` | — |
-| 指数数据 | 深圳A股每个交易月涨跌平数量 | `get_ch_sz_month_zd_count_history` | — |
-| 指数数据 | 创业板每个交易月涨跌平数量 | `get_ch_cyb_month_zd_count_history` | — |
-| 指数数据 | 科创板每个交易月涨跌平数量 | `get_ch_kcb_month_zd_count_history` | — |
-| 指数数据 | 北证每个交易月涨跌平数量 | `get_ch_bj_month_zd_count_history` | — |
-| 指数数据 | 订阅指数实时行情通道 | `subscribe_ch_market_real` | — |
-| 指数数据 | 获取指数实时行情 | `get_ch_market_real` | ✅ 可调用 |
-| 指数数据 | 市场实时涨跌停数量 | `get_ch_today_limit_up_down` | — |
-| 指数数据 | 市场实时涨跌分布时序数据 | `get_ch_market_zd_map` | — |
-| 指数数据 | 涨停股实时信息 | `get_ch_today_zt_stock` | — |
-| 指数数据 | 市场实时涨停股列表 | `get_ch_today_lb_stock` | — |
-| 指数数据 | 市场全天实时成交额 | `get_ch_market_amount_curve` | — |
-| 指数数据 | 获取融资融券余额 | `get_rzrq_balance` | — |
-| 指数数据 | 全市场买卖对比 | `get_ch_all_market_bear_compare` | ✅ 可调用 |
-| 指数数据 | 上证买卖对比 | `get_ch_sh_market_bear_compare` | — |
-| 指数数据 | 深证买卖对比 | `get_ch_sz_market_bear_compare` | — |
-| 指数数据 | 创业板买卖对比 | `get_ch_cyb_market_bear_compare` | — |
-| 指数数据 | 科创板买卖对比 | `get_ch_kcb_market_bear_compare` | — |
-| 指数数据 | 北证买卖对比 | `get_ch_bj_market_bear_compare` | — |
-| 指数数据 | 市场资金流历史 | `get_ch_market_fund_flow` | ✅ 可调用 |
-| 指数数据 | A股交易日历 | `get_ch_calendar` | — |
-| 指数数据 | 南向资金（港股通） | `get_south_bound` | — |
-| Level2数据 | 订阅Level2实时数据通道 | `subscribe_ch_l2_data_real` | — |
-| Level2数据 | 获取Level2实时数据 | `get_ch_l2_data_cur_real` | — |
-| Level2数据 | 订阅大单数据(DDE)通道 | `subscribe_ch_ddx_data_real` | — |
-| Level2数据 | 获取大单数据(DDE) | `get_ch_ddx_data_cur_real` | — |
-| Level2数据 | 获取个股历史大单历史数据 | `get_ch_stock_ddx_history` | — |
-| Level2数据 | 个股DDE实时数据 | `get_ch_stock_ea_dde` | — |
-| Level2数据 | 全量逐笔成交明细 | `subscribe_ch_l2_transaction_all` | — |
-| Level2数据 | 全量十档行情 | `subscribe_ch_l2_depth_all` | — |
-| Level2数据 | 个股千档数据 | `get_ch_stock_thousand_level_order` | — |
-| Level2数据 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — |
-| Level2数据 | 个股实时大单成交明细 | `get_ch_stock_big_order` | — |
-| Level2数据 | 个股l2分价成交明细 | `get_ch_stock_price_summarize` | — |
-| Level2数据 | 个股l2分价成交明细历史 | `get_ch_stock_price_summarize_history` | — |
-| Level2数据 | 个股实时资金流数据 | `get_ch_stock_l2_fund_flow_sa` | — |
-| Level2数据 | 个股实时资金流通道 | `subscribe_ch_l2_stock_money_flow_all` | — |
-| Level2数据 | 获取所有个股实时资金流列表 | `get_ch_all_stock_fund_flow` | — |
-| Level2数据 | 市场实时资金流数据 | `get_ch_all_market_l2_fund_flow` | — |
-| Level2数据 | 上证指数实时资金流数据 | `get_ch_sh_market_l2_fund_flow` | — |
-| Level2数据 | 深圳市场实时资金流数据 | `get_ch_sz_market_l2_fund_flow` | — |
-| Level2数据 | 创业板实时资金流数据 | `get_ch_cyb_market_l2_fund_flow` | — |
-| Level2数据 | 科创板实时资金流数据 | `get_ch_kcb_market_l2_fund_flow` | — |
-| Level2数据 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — |
-| Level2数据 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — |
-| Level2数据 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — |
-| Level2数据 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — |
-| Level2数据 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — |
-| Level2数据 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — |
-| Level2数据 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — |
-| Level2数据 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — |
-| Level2数据 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — |
-| Level2数据 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — |
-| Level2数据 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — |
-| Level2数据 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — |
-| Level2数据 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — |
-| 财务数据 | 利润表 | `get_ch_stock_income_statement` | — |
-| 财务数据 | 现金流表 | `get_ch_stock_cash_flow_statement` | — |
-| 财务数据 | 财务主表 | `get_ch_stock_financial_indicators` | — |
-| 财务数据 | 资产负债表 | `get_ch_stock_balance_sheet` | — |
-| 财务数据 | 财务辅助表 | `get_ch_stock_auxiliary_data` | — |
-| 财务数据 | 股东表 | `get_ch_stock_share_capital_and_shareholders` | — |
-| 财务数据 | 业绩预告 | `get_ch_stock_net_profit` | — |
-| 财务数据 | 财务核心指标(数据源C) | `get_ch_si_stock_fin_key_indicators` | — |
-| 财务数据 | 利润表(数据源C) | `get_ch_si_stock_fin_income_statements` | — |
-| 财务数据 | 资产负债表(数据源C) | `get_ch_si_stock_fin_balance_sheet` | — |
-| 财务数据 | 现金流表(数据源C) | `get_ch_si_stock_fin_cash_flow` | — |
-| 财务数据 | 个股财务核心指标(数据源B) | `get_ch_ea_stock_fin_key_indicators` | — |
-| 财务数据 | 个股资产负债表(数据源B) | `get_ch_ea_stock_fin_balance_sheet` | — |
-| 财务数据 | 个股利润表(数据源B) | `get_ch_ea_stock_fin_income_statements` | — |
-| 财务数据 | 个股现金流量表(数据源B) | `get_ch_ea_stock_fin_cash_flow` | — |
-| 新闻资讯 | 重点资讯新闻 | `get_core_new` | ✅ 可调用 |
-| 新闻资讯 | 国内主要新闻 | `get_domestic_financial_news` | ✅ 可调用 |
-| 新闻资讯 | 国际主要新闻 | `get_global_financial_news` | ✅ 可调用 |
-| 新闻资讯 | 时评类新闻 | `get_options_news` | ✅ 可调用 |
-| 新闻资讯 | 个股新闻 | `get_ch_stock_month_news` | — |
-| 新闻资讯 | 财经快讯(数据源sn) | `get_ch_sn_kx` | — |
-| 新闻资讯 | 财经快讯(数据源A) | `get_ch_sa_kx` | — |
-| 可转债 | 订阅可转债实时行情通道 | `subscribe_ch_kzz_stock_real` | — |
-| 可转债 | 获取可转债实时行情 | `get_ch_kzz_cur_real` | — |
-| 可转债 | 获取可转债列表 | `get_ch_kzz_stock` | — |
-| 可转债 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — |
-| 可转债 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — |
-| 可转债 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — |
-| 可转债 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — |
-| 可转债 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — |
-| 可转债 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — |
-| 可转债 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — |
-| 可转债 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — |
-| 可转债 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — |
-| 可转债 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — |
-| 可转债 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — |
-| 可转债 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — |
-| 可转债 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — |
-| 可转债 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — |
-| ETF | 获取ETF基金列表 | `get_ch_etf_stock_list` | — |
-| ETF | 获取ETF实时行情 | `get_ch_etf_real` | — |
-| ETF | 获取ETF日K线 | `get_ch_etf_day_k` | — |
-| ETF | 订阅ETF实时行情 | `subscribe_ch_etf_real` | — |
-| 宏观数据 | 中国年度GDP同比增长率 | `get_ch_gdp_yearly_growth` | — |
-| 宏观数据 | 中国季度GDP同比增长率 | `get_ch_gdp_quarter_rate` | — |
-| 宏观数据 | 中国季度GDP环比增长率 | `get_ch_gdp_qoq_rate` | — |
-| 宏观数据 | 中国GDP 季度数据 | `get_ch_gdp_quarter_value` | — |
-| 宏观数据 | 中国GDP年度值 | `get_ch_gdp_year_value` | — |
-| 宏观数据 | 汇丰制造业PMI终值  | `get_hsbc_pmi_final` | — |
-| 宏观数据 | 汇丰制造业PMI初值 | `get_hsbc_pmi_preliminary` | — |
-| 宏观数据 | 中国全社会用电量同比 | `get_ch_electricity_use_history` | — |
-| 特色数据 | A股个股1分钟历史数据 | `a_stock_minute1_history` | — |
-| 港股行情 | 订阅港股实时行情通道 | `subscribe_hk_stock_real` | — |
-| 港股行情 | 获取港股实时行情 | `get_hk_stock_real` | — |
-| 港股行情 | 订阅港股指数实时行情通道 | `subscribe_hk_market_real` | — |
-| 港股行情 | 获取港股指数实时行情 | `get_hk_market_real` | — |
-| 港股行情 | 港股股票列表 | `get_hk_stock` | — |
-| 港股行情 | 港股个股历史日线 | `get_hk_stock_day_history` | — |
-| 港股行情 | 港股个股历史周线 | `get_hk_stock_week_history` | — |
-| 港股行情 | 港股个股历史月线 | `get_hk_stock_month_history` | — |
-| 港股行情 | 港股指数历史日线 | `get_hk_market_history` | — |
-| 港股行情 | 港股指数历史周线 | `get_hk_market_week_history` | — |
-| 港股行情 | 港股指数历史月线 | `get_hk_market_month_history` | — |
-| 港股行情 | 港股主要财务指标 | `get_hk_stock_main_fin_data` | — |
-| 港股行情 | 港股资产负债表 | `get_hk_stock_balance_sheet` | — |
-| 港股行情 | 港股利润表 | `get_hk_stock_profit_statement` | — |
-| 港股行情 | 港股现金流表 | `get_hk_stock_cash_flow` | — |
-| 美股行情 | 获取美股指数实时行情 | `get_us_market_real` | — |
-| 美股行情 | 获取美股个股实时行情 | `get_us_stock_real` | — |
-| 美股行情 | 订阅美股指数实时行情通道 | `subscribe_us_market_real` | — |
-| 美股行情 | 订阅美股个股实时行情通道 | `subscribe_us_stock_real` | — |
-
-
-
-## Tools
-
-本地 MCP Server（`mcp/server.py`）暴露 22 个请求/响应工具，与公开测试账号的 22 个开放接口一一对应。
-
-| Tool | Description |
-|---|---|
-| `ChStockCurReal` | A股实时行情快照 / Realtime snapshot of ALL A-share stocks |
-| `ChMarketCurReal` | 指数实时快照 / Realtime snapshot of market indices |
-| `ChConceptCurReal` | 概念板块实时快照 / Realtime snapshot of concept sectors |
-| `ChIndustryCurReal` | 行业板块实时快照 / Realtime snapshot of industry sectors |
-| `chStockList` | 股票列表 / List of all A-share stocks |
-| `chConceptList` | 概念板块列表 / List of concept sectors |
-| `chIndustryList` | 行业板块列表 / List of industry sectors |
-| `ChOneStockReal` | 单只股票实时行情 / Realtime quote for ONE stock (e.g. "600519") |
-| `chStockFrontDayHistory` | 个股前复权日线 / Forward-adjusted daily K-line for one stock |
-| `chConceptDayHistory` | 概念板块日线 / Concept sector daily K-line |
-| `chIndustryDayHistory` | 行业板块日线 / Industry sector daily K-line |
-| `chStockMinuteHistory` | 个股分钟历史 / Minute-level K-line (1/5/15/30/60) |
-| `ChMarketDayHistory` | 指数日线 / Index daily K-line |
-| `ChCoreNews` | 核心资讯 / Core market news |
-| `ChDomesticNews` | 国内财经要闻 / Domestic financial news |
-| `ChGlobalNews` | 全球财经要闻 / Global financial news |
-| `ChOptionNews` | 期权资讯 / Options-related news |
-| `ChLimitUpDown` | 涨跌停统计 / Limit-up & limit-down statistics |
-| `ChLhbData` | 龙虎榜数据 / Dragon-Tiger list data |
-| `ChMarketFundFlow` | 市场资金流向 / Whole-market capital flow |
-| `chAllMarketBearCompare` | 全市场多空对比 / Bull/bear comparison of the whole market |
-| `chDdxStockData` | 个股DDX / DDX large-order tracking for one stock |
-
-## 🤖 SKILL.md
-
-仓库根目录 `SKILL.md` 供 Claude Code / OpenClaw 直接激活。
-
-## 📝 深度文章
-
-| 文章 | 内容 |
-|---|---|
-| [用 MCP 把 A 股实时行情接进 Claude / Cursor](docs/articles/01-tutorial-zh.md) | 5 分钟上手教程 · 安装 / 配置 / 实战示例 |
-| [为什么 A 股数据用 NATS 推送而不是 REST 轮询](docs/articles/02-why-nats-zh.md) | 架构差异化 · Level-2 / DDX / 实时推送的技术原因 |
-| [Building an MCP Server for A-share Realtime Data](docs/articles/03-architecture-en.md) | English · NATS push vs REST polling for market data |
-| [行情数据用推送还是轮询？附可运行压测脚本](docs/articles/04-推送vs轮询-zh.md) | 纯技术 · 延迟量化方法 + 可复现 benchmark 脚本（可独立阅读） |
-| [数据平台全景：Python · MCP · NATS 三种接入方式](docs/articles/05-数据平台全景-zh.md) | 全景指南 · 接口能力 · 三种接入方式对比 · 完整代码示例 |
-
-## ☁️ 托管 MCP 端点
-
-不想装 Python？直接用 Hugging Face 上的托管 Space（免安装、免注册，公开测试账号）：
-
-**`D-Asce/pandastock-mcp-space`** → https://github.com/D-Asce/pandastock-mcp-space
-
-MCP 客户端配置（注意 URL 尾斜杠不能省）：
-
-```json
-{ "mcpServers": { "panda-stock": { "url": "https://asce-pandastock-mcp.hf.space/gradio_api/mcp/" } } }
-```
-
-或在 https://huggingface.co/settings/mcp 点 Space 卡片上的 MCP 徽章一键添加。
+---
 
 ## ⚖️ 许可证
 
-MIT（见 `LICENSE`）。客户端开源，**调用后端需有效 phone/nid，按量计费**。
+MIT（见 `LICENSE`）。客户端开源；数据服务的获取与使用请遵守数据提供方条款及相关法规。
 
-## 📰 已收录渠道
-
-[SeekTool.ai Tools Directory](https://seektool.ai/)
-
-<a href="https://www.toolpilot.ai" target="_blank"><img src="https://www.toolpilot.ai/cdn/shop/files/f-w_690x151_crop_center.png" alt="Featured on ToolPilot"></a>
+*本项目仅作技术研究与分享，不构成任何投资建议。*
