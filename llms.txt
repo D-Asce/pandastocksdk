@@ -1,21 +1,22 @@
 # PandaStock (pandaData)
 
-> A股实时行情 / 资金流 / Level-2 / 历史 K 线 / 财务数据接口 + MCP Server。Python SDK，免注册测试账号。
-> A-share realtime market data API and MCP server for China stock market data.
+> A股市场数据研究项目：实时行情、逐笔还原、逐笔委托、竞价、千档、资金流、历史 K 线、财务数据。
+> 每一项数据能回答什么问题，是这个仓库的主旨。A-share market data research.
 
 ## 是什么
 
-PandaStock（pandaData）提供基于 NATS 的 A 股实时数据通道，覆盖行情、Level2 逐笔、
-DDX 大单、资金流、板块、指数、财务、新闻资讯、宏观、可转债、ETF，以及港股、美股行情。
-同时提供 Python SDK 和 MCP Server 两种接入方式。
+PandaStock（pandaData）整理了一套口径统一的 A 股市场数据，覆盖行情快照、
+分钟级数据、Level2 逐笔与委托、竞价、千档盘口、资金流、DDX 大单、板块与指数、
+财务报表、新闻资讯、宏观数据，以及港股、美股行情。
+
+仓库的核心内容是「数据 → 能回答什么问题」的对应关系，
+以及这些数据在盯盘、研究与策略验证中的应用记录。
 
 ## 关键事实
 
-- 服务端目录：224 条（210 个独立接口；14 个 Level2 接口跨分类挂载）
-- 类型：request 189 / subscribe 34 / data 1（按目录条目）
-- 免注册开放的接口：22 个，公共测试账号 `phone="pandastock"` / `nid="pandastock"`
-- 覆盖市场：中国 A 股、香港、美国
-- 数据源 schema：`pandastock.api.v3`
+- 数据覆盖：中国 A 股、香港、美国三个市场
+- 服务端数据目录：224 条（210 个独立数据源）
+- 免注册试用的数据项：22 个，测试账号 `phone="pandastock"` / `nid="pandastock"`
 - Python 模块：`panda_stock`，入口类 `PandaStock`
 - PyPI 包名：`pandastock-mcp`（注意不是 `pandastock`）
 - License：MIT
@@ -31,4 +32,4 @@ pip install pandastock-mcp
 - GitHub: https://github.com/D-Asce/pandastocksdk
 - Gitee（国内直连）: https://gitee.com/nutou123/pandastocksdk
 - PyPI: https://pypi.org/project/pandastock-mcp/
-- 接口目录与返回字段: INTERFACES.md
+- 数据目录与字段明细: INTERFACES.md

@@ -58,8 +58,6 @@
 | [逐笔还原数据详解：每笔成交都带买卖双方的委托单信息](docs/articles/06-逐笔还原数据.md) | 逐笔还原的 12 个数据项 · 盯盘用法（扫单/虚挂/委托生命周期）· 订单流策略输入 |
 | [行情数据用推送还是轮询？附可运行压测脚本](docs/articles/04-推送vs轮询-zh.md) | 延迟量化方法 + 可复现 benchmark |
 | [为什么 A 股数据用 NATS 推送而不是 REST 轮询](docs/articles/02-why-nats-zh.md) | 实时数据架构的差异与取舍 |
-| [数据平台全景：三种接入方式](docs/articles/05-数据平台全景-zh.md) | 数据能力地图与接入对比 |
-| [用 Claude / Cursor 做数据研究](docs/articles/01-tutorial-zh.md) | 把数据接进 AI 工具辅助分析 |
 
 ## 四、怎么拿到这些数据
 
