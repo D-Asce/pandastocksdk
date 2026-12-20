@@ -4,9 +4,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from panda_stock import PandaStock
 
-# 公共测试账号（见 README"测试账号"），可直接试玩
-PHONE = "pandastock"
-NID = "pandastock"
+# Set PANDA_PHONE and PANDA_NID to your authorized credentials.
+PHONE = os.environ["PANDA_PHONE"]
+NID = os.environ["PANDA_NID"]
 
 ps = PandaStock(phone=PHONE, nid=NID)
 ps.connect_server()

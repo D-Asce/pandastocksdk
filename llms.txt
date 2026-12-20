@@ -16,7 +16,7 @@ PandaStock（pandaData）整理了一套口径统一的 A 股市场数据，覆�
 
 - 数据覆盖：中国 A 股、香港、美国三个市场
 - 服务端数据目录：224 条（210 个独立数据源）
-- 免注册试用的数据项：22 个，测试账号 `phone="pandastock"` / `nid="pandastock"`
+- 在线查看数据截面：从 `docs/online-data.md` 打开对应数据页，点击「测试」。
 - Python 模块：`panda_stock`，入口类 `PandaStock`
 - PyPI 包名：`pandastock-mcp`（注意不是 `pandastock`）
 - License：MIT

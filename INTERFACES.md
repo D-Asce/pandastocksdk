@@ -1,282 +1,254 @@
 # pandaData 接口清单（224 个目录条目 / 210 个独立接口，含返回字段）
 
-> **图例**：✅ 可测试 = 已对公开 key 开放（测试账号可用，按来源 IP 限频）；— 暂未开放 = 需专属 key / 专属 key 后使用。公共测试账号：`phone="pandastock"` / `nid="pandastock"`。
+> 在线测试链接按文档站的「测试」按钮收录；返回的是数据截面，不代表全量数据。未列链接不代表程序调用权限。
 
 > 接口定义来源 `apis.json`（schema `pandastock.api.v3`，`generated_at=2026-11-30`，目录条目 224 个）。
 > 注意：14 个 Level2 订阅/按代码订阅接口同时挂载在「Level2数据」与「可转债」两个分类下（同一 function、同一 topic），**独立接口数为 210 个**；`summary.total` 为 224（含跨分类重复计数）。
-> 其中 `get_ch_stock_ddx_data()` 已在 SDK 实现并开放，但未收录于 `apis.json`，于文末单独列出。
+> `get_ch_stock_ddx_data()` 由 SDK 实现，不在站点目录中。
 
 > 「接口返回字段详情」列出每个接口实际返回的字段（来自服务端 `returns.shape` 定义）；`data` 数组型字段把内层明细一并缩进列出。
-> 新增接口的可测试状态尚未逐一实测，统一保守标记为「— 暂未开放」；已开放清单沿用此前逐条核验的 21 个接口。
+> 全部在线入口也可按市场查看：[在线测试与查看数据截面](docs/online-data.md)。
 
 
 ## 接口总览（224 个目录条目）
 
-| 分类 | 接口名称 | 方法(function) | 可测试 |
+| 分类 | 接口名称 | 方法(function) | 站点在线测试 |
 |---|---|---|---|
-| 个股数据 | 获取股票列表 | `get_ch_stock` | ✅ 可测试 |
-| 个股数据 | 每日ST股信息 | `get_ch_stock_st_history` | — 暂未开放 |
-| 个股数据 | 订阅实时行情通道 | `subscribe_ch_stock_real` | — 暂未开放 |
-| 个股数据 | 订阅北证个股实时行情 | `subscribe_ch_bj_stock_real` | — 暂未开放 |
-| 个股数据 | 获取所有个股实时行情 | `get_ch_stock_real` | ✅ 可测试 |
-| 个股数据 | 获取单只个股实时行情 | `get_ch_one_stock_real` | ✅ 可测试 |
-| 个股数据 | 个股实时分钟K线 | `get_ch_stock_minute_real` | — 暂未开放 |
-| 个股数据 | 历史分钟数据 | `get_ch_stock_minute_history` | ✅ 可测试 |
-| 个股数据 | 个股分时图 | `get_ch_stock_time_line` | — 暂未开放 |
-| 个股数据 | 个股昨日分时图 | `get_ch_stock_time_line_yes` | — 暂未开放 |
-| 个股数据 | 个股五日分时 | `get_ch_stock_five_days_time_line` | — 暂未开放 |
-| 个股数据 | 个股竞价分时数据 | `get_ch_stock_auction_time_line` | — 暂未开放 |
-| 个股数据 | 前复权日线 | `get_ch_stock_front_day_history` | ✅ 可测试 |
-| 个股数据 | 前复权周线 | `get_ch_stock_front_week_history` | — 暂未开放 |
-| 个股数据 | 前复权月线 | `get_ch_stock_front_month_history` | — 暂未开放 |
-| 个股数据 | 后复权日线 | `get_ch_stock_back_day_history` | — 暂未开放 |
-| 个股数据 | 后复权周线 | `get_ch_stock_back_week_history` | — 暂未开放 |
-| 个股数据 | 后复权月线 | `get_ch_stock_back_month_history` | — 暂未开放 |
-| 个股数据 | 个股实时逐笔成交 | `get_ch_stock_transaction_real` | — 暂未开放 |
-| 个股数据 | 历史分笔 | `get_ch_stock_transaction_history` | — 暂未开放 |
-| 个股数据 | 十大股东 | `get_ch_stock_ten_holders` | — 暂未开放 |
-| 个股数据 | 十大流通股东 | `get_ch_stock_ten_circulating_holders` | — 暂未开放 |
-| 个股数据 | 股东人数历史 | `get_ch_stock_share_holder` | — 暂未开放 |
-| 个股数据 | 个股除权除息历史 | `get_ch_stock_dividend_history` | — 暂未开放 |
-| 个股数据 | 年度高送转/分红 | `get_ch_year_high_stock_dividend` | — 暂未开放 |
-| 个股数据 | 年度解禁数据 | `get_ch_year_stock_lock_up` | — 暂未开放 |
-| 个股数据 | 大宗交易历史 | `get_ch_stock_block_trading` | — 暂未开放 |
-| 个股数据 | 增减持历史 | `get_ch_stock_inc_or_dec` | — 暂未开放 |
-| 个股数据 | 个股股本变化历史 | `get_ch_stock_share_capital` | — 暂未开放 |
-| 个股数据 | 个股一致行动人信息 | `get_ch_stock_pacs` | — 暂未开放 |
-| 个股数据 | 个股公告 | `get_ch_stock_announce` | — 暂未开放 |
-| 个股数据 | 个股研报 | `get_ch_stock_research_report` | — 暂未开放 |
-| 个股数据 | 历史暗盘资金 | `get_ch_stock_dark_rank_history` | — 暂未开放 |
-| 个股数据 | 个股资金流明细历史 | `get_ch_stock_fund_flow_detail_history` | — 暂未开放 |
-| 个股数据 | 1日融资买入排行 | `get_ch_rz_buy_1_day` | — 暂未开放 |
-| 个股数据 | 5日融资买入排行 | `get_ch_rz_buy_5_day` | — 暂未开放 |
-| 个股数据 | 20日融资买入排行 | `get_ch_rz_buy_20_day` | — 暂未开放 |
-| 个股数据 | 获取个股实时筹码峰数据 | `get_ch_stock_chip_data` | — 暂未开放 |
-| 个股数据 | 日内实时暗盘资金 | `get_ch_stock_dark_rank` | — 暂未开放 |
-| 个股数据 | 主力评分数据 | `get_ch_stock_primer_info` | — 暂未开放 |
-| 个股数据 | 人气排名数据 | `get_ch_stock_attention_tank` | — 暂未开放 |
-| 个股数据 | 个股资金流 | `get_ch_stock_fund_flow` | — 暂未开放 |
-| 个股数据 | 不复权日线 | `get_ch_stock_none_day_history` | — 暂未开放 |
-| 板块数据 | 获取概念板块列表 | `get_ch_concept` | ✅ 可测试 |
-| 板块数据 | 获取行业板块列表 | `get_ch_industry` | ✅ 可测试 |
-| 板块数据 | 订阅概念板块实时行情通道 | `subscribe_ch_concept_real` | — 暂未开放 |
-| 板块数据 | 获取概念板块实时行情 | `get_ch_concept_real` | ✅ 可测试 |
-| 板块数据 | 订阅行业板块实时行情通道 | `subscribe_ch_industry_real` | — 暂未开放 |
-| 板块数据 | 获取行业板块实时行情 | `get_ch_industry_real` | ✅ 可测试 |
-| 板块数据 | 概念板块日线 | `get_ch_concept_day_history` | ✅ 可测试 |
-| 板块数据 | 概念板块周线 | `get_ch_concept_week_history` | — 暂未开放 |
-| 板块数据 | 概念板块月线 | `get_ch_concept_month_history` | — 暂未开放 |
-| 板块数据 | 行业板块日线 | `get_ch_industry_day_history` | ✅ 可测试 |
-| 板块数据 | 行业板块周线 | `get_ch_industry_week_history` | — 暂未开放 |
-| 板块数据 | 行业板块月线 | `get_ch_industry_month_history` | — 暂未开放 |
-| 板块数据 | 获取A数据源概念板块列表 | `get_ch_sa_concept_list` | — 暂未开放 |
-| 板块数据 | 获取A数据源概念板块实时行情 | `get_ch_sa_concept_real` | — 暂未开放 |
-| 板块数据 | 获取A数据源概念板块日K线 | `get_ch_sa_concept_day_k` | — 暂未开放 |
-| 板块数据 | 订阅A概念板块实时行情 | `subscribe_ch_sa_concept_real` | — 暂未开放 |
-| 板块数据 | 获取A数据源行业板块列表 | `get_ch_sa_industry_list` | — 暂未开放 |
-| 板块数据 | 获取A数据源行业板块实时行情 | `get_ch_sa_industry_real` | — 暂未开放 |
-| 板块数据 | 获取A数据源行业板块日K线 | `get_ch_sa_industry_day_k` | — 暂未开放 |
-| 板块数据 | 订阅A行业板块实时行情 | `subscribe_ch_sa_industry_real` | — 暂未开放 |
-| 板块数据 | 订阅A概念板块实时资金流 | `subscribe_ch_sa_concept_money_flow` | — 暂未开放 |
-| 板块数据 | 订阅A行业板块实时资金流 | `subscribe_ch_sa_industry_money_flow` | — 暂未开放 |
-| 指数数据 | 指数日线 | `get_ch_market_day_history` | ✅ 可测试 |
-| 指数数据 | 指数周线 | `get_ch_market_week_history` | — 暂未开放 |
-| 指数数据 | 指数月线 | `get_ch_market_month_history` | — 暂未开放 |
-| 指数数据 | 沪深300成分股权重 | `get_ch_hs300_constituent_weight_history` | — 暂未开放 |
-| 指数数据 | 上证50成分股权重 | `get_ch_sz50_constituent_weight_history` | — 暂未开放 |
-| 指数数据 | 中证500成分股权重 | `get_ch_zz500_constituent_weight_history` | — 暂未开放 |
-| 指数数据 | 中证1000成分股权重 | `get_ch_zz1000_constituent_weight_history` | — 暂未开放 |
-| 指数数据 | 涨跌停数量历史 | `get_ch_limit_up_down` | ✅ 可测试 |
-| 指数数据 | 交易日涨跌分布时序数据 | `get_ch_zd_map_history` | — 暂未开放 |
-| 指数数据 | 涨停股历史数据 | `get_ch_zt_stock_history` | — 暂未开放 |
-| 指数数据 | 交易日涨停股信息 | `get_ch_lb_stock_history_history` | — 暂未开放 |
-| 指数数据 | 龙虎榜数据 | `get_lhb_data` | ✅ 可测试 |
-| 指数数据 | 交易日涨跌停时序数据 | `get_ch_limit_up_down_history` | — 暂未开放 |
-| 指数数据 | 上交所每日统计信息 | `get_sh_market_daily_info` | — 暂未开放 |
-| 指数数据 | 上交所每周统计信息 | `get_sh_market_week_info` | — 暂未开放 |
-| 指数数据 | 上交所每月统计信息 | `get_sh_market_month_info` | — 暂未开放 |
-| 指数数据 | 交易日全天成交额数据 | `get_ch_market_amount_curve_history` | — 暂未开放 |
-| 指数数据 | 全市场PE/PB 日数据历史 | `get_ch_market_pe_pb_day_history` | — 暂未开放 |
-| 指数数据 | 全市场PE/PB 月数据历史 | `get_ch_market_pe_pb_month_history` | — 暂未开放 |
-| 指数数据 | 市场每个交易日涨跌平数量 | `get_ch_day_zd_count_history` | — 暂未开放 |
-| 指数数据 | 上证A股每个交易日涨跌平数量 | `get_ch_sh_day_zd_count_history` | — 暂未开放 |
-| 指数数据 | 深圳A股每个交易日涨跌平数量 | `get_ch_sz_day_zd_count_history` | — 暂未开放 |
-| 指数数据 | 创业板每个交易日涨跌平数量 | `get_ch_cyb_day_zd_count_history` | — 暂未开放 |
-| 指数数据 | 科创板每个交易日涨跌平数量 | `get_ch_kcb_day_zd_count_history` | — 暂未开放 |
-| 指数数据 | 北证每个交易日涨跌平数量 | `get_ch_bj_day_zd_count_history` | — 暂未开放 |
-| 指数数据 | 市场每个交易周涨跌平数量 | `get_ch_week_zd_count_history` | — 暂未开放 |
-| 指数数据 | 上证A股每个交易周涨跌平数量 | `get_ch_sh_week_zd_count_history` | — 暂未开放 |
-| 指数数据 | 深圳A股每个交易周涨跌平数量 | `get_ch_sz_week_zd_count_history` | — 暂未开放 |
-| 指数数据 | 创业板每个交易周涨跌平数量 | `get_ch_cyb_week_zd_count_history` | — 暂未开放 |
-| 指数数据 | 科创板每个交易周涨跌平数量 | `get_ch_kcb_week_zd_count_history` | — 暂未开放 |
-| 指数数据 | 北证每个交易周涨跌平数量 | `get_ch_bj_week_zd_count_history` | — 暂未开放 |
-| 指数数据 | 市场每个交易月涨跌平数量 | `get_ch_month_zd_count_history` | — 暂未开放 |
-| 指数数据 | 上证A股每个交易月涨跌平数量 | `get_ch_sh_month_zd_count_history` | — 暂未开放 |
-| 指数数据 | 深圳A股每个交易月涨跌平数量 | `get_ch_sz_month_zd_count_history` | — 暂未开放 |
-| 指数数据 | 创业板每个交易月涨跌平数量 | `get_ch_cyb_month_zd_count_history` | — 暂未开放 |
-| 指数数据 | 科创板每个交易月涨跌平数量 | `get_ch_kcb_month_zd_count_history` | — 暂未开放 |
-| 指数数据 | 北证每个交易月涨跌平数量 | `get_ch_bj_month_zd_count_history` | — 暂未开放 |
-| 指数数据 | 订阅指数实时行情通道 | `subscribe_ch_market_real` | — 暂未开放 |
-| 指数数据 | 获取指数实时行情 | `get_ch_market_real` | ✅ 可测试 |
-| 指数数据 | 市场实时涨跌停数量 | `get_ch_today_limit_up_down` | — 暂未开放 |
-| 指数数据 | 市场实时涨跌分布时序数据 | `get_ch_market_zd_map` | — 暂未开放 |
-| 指数数据 | 涨停股实时信息 | `get_ch_today_zt_stock` | — 暂未开放 |
-| 指数数据 | 市场实时涨停股列表 | `get_ch_today_lb_stock` | — 暂未开放 |
-| 指数数据 | 市场全天实时成交额 | `get_ch_market_amount_curve` | — 暂未开放 |
-| 指数数据 | 获取融资融券余额 | `get_rzrq_balance` | — 暂未开放 |
-| 指数数据 | 全市场买卖对比 | `get_ch_all_market_bear_compare` | ✅ 可测试 |
-| 指数数据 | 上证买卖对比 | `get_ch_sh_market_bear_compare` | — 暂未开放 |
-| 指数数据 | 深证买卖对比 | `get_ch_sz_market_bear_compare` | — 暂未开放 |
-| 指数数据 | 创业板买卖对比 | `get_ch_cyb_market_bear_compare` | — 暂未开放 |
-| 指数数据 | 科创板买卖对比 | `get_ch_kcb_market_bear_compare` | — 暂未开放 |
-| 指数数据 | 北证买卖对比 | `get_ch_bj_market_bear_compare` | — 暂未开放 |
-| 指数数据 | 市场资金流历史 | `get_ch_market_fund_flow` | ✅ 可测试 |
-| 指数数据 | A股交易日历 | `get_ch_calendar` | — 暂未开放 |
-| 指数数据 | 南向资金（港股通） | `get_south_bound` | — 暂未开放 |
-| Level2数据 | 订阅Level2实时数据通道 | `subscribe_ch_l2_data_real` | — 暂未开放 |
-| Level2数据 | 获取Level2实时数据 | `get_ch_l2_data_cur_real` | — 暂未开放 |
-| Level2数据 | 订阅大单数据(DDE)通道 | `subscribe_ch_ddx_data_real` | — 暂未开放 |
-| Level2数据 | 获取大单数据(DDE) | `get_ch_ddx_data_cur_real` | — 暂未开放 |
-| Level2数据 | 获取个股历史大单历史数据 | `get_ch_stock_ddx_history` | — 暂未开放 |
-| Level2数据 | 个股DDE实时数据 | `get_ch_stock_ea_dde` | — 暂未开放 |
-| Level2数据 | 全量逐笔成交明细 | `subscribe_ch_l2_transaction_all` | — 暂未开放 |
-| Level2数据 | 全量十档行情 | `subscribe_ch_l2_depth_all` | — 暂未开放 |
-| Level2数据 | 个股千档数据 | `get_ch_stock_thousand_level_order` | — 暂未开放 |
-| Level2数据 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — 暂未开放 |
-| Level2数据 | 个股实时大单成交明细 | `get_ch_stock_big_order` | — 暂未开放 |
-| Level2数据 | 个股l2分价成交明细 | `get_ch_stock_price_summarize` | — 暂未开放 |
-| Level2数据 | 个股l2分价成交明细历史 | `get_ch_stock_price_summarize_history` | — 暂未开放 |
-| Level2数据 | 个股实时资金流数据 | `get_ch_stock_l2_fund_flow_sa` | — 暂未开放 |
-| Level2数据 | 个股实时资金流通道 | `subscribe_ch_l2_stock_money_flow_all` | — 暂未开放 |
-| Level2数据 | 获取所有个股实时资金流列表 | `get_ch_all_stock_fund_flow` | — 暂未开放 |
-| Level2数据 | 市场实时资金流数据 | `get_ch_all_market_l2_fund_flow` | — 暂未开放 |
-| Level2数据 | 上证指数实时资金流数据 | `get_ch_sh_market_l2_fund_flow` | — 暂未开放 |
-| Level2数据 | 深圳市场实时资金流数据 | `get_ch_sz_market_l2_fund_flow` | — 暂未开放 |
-| Level2数据 | 创业板实时资金流数据 | `get_ch_cyb_market_l2_fund_flow` | — 暂未开放 |
-| Level2数据 | 科创板实时资金流数据 | `get_ch_kcb_market_l2_fund_flow` | — 暂未开放 |
-| Level2数据 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — 暂未开放 |
-| Level2数据 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — 暂未开放 |
-| Level2数据 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — 暂未开放 |
-| Level2数据 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — 暂未开放 |
-| Level2数据 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — 暂未开放 |
-| Level2数据 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — 暂未开放 |
-| Level2数据 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — 暂未开放 |
-| Level2数据 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — 暂未开放 |
-| Level2数据 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — 暂未开放 |
-| Level2数据 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — 暂未开放 |
-| Level2数据 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — 暂未开放 |
-| Level2数据 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — 暂未开放 |
-| Level2数据 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — 暂未开放 |
-| 财务数据 | 利润表 | `get_ch_stock_income_statement` | — 暂未开放 |
-| 财务数据 | 现金流表 | `get_ch_stock_cash_flow_statement` | — 暂未开放 |
-| 财务数据 | 财务主表 | `get_ch_stock_financial_indicators` | — 暂未开放 |
-| 财务数据 | 资产负债表 | `get_ch_stock_balance_sheet` | — 暂未开放 |
-| 财务数据 | 财务辅助表 | `get_ch_stock_auxiliary_data` | — 暂未开放 |
-| 财务数据 | 股东表 | `get_ch_stock_share_capital_and_shareholders` | — 暂未开放 |
-| 财务数据 | 业绩预告 | `get_ch_stock_net_profit` | — 暂未开放 |
-| 财务数据 | 财务核心指标(数据源C) | `get_ch_si_stock_fin_key_indicators` | — 暂未开放 |
-| 财务数据 | 利润表(数据源C) | `get_ch_si_stock_fin_income_statements` | — 暂未开放 |
-| 财务数据 | 资产负债表(数据源C) | `get_ch_si_stock_fin_balance_sheet` | — 暂未开放 |
-| 财务数据 | 现金流表(数据源C) | `get_ch_si_stock_fin_cash_flow` | — 暂未开放 |
-| 财务数据 | 个股财务核心指标(数据源B) | `get_ch_ea_stock_fin_key_indicators` | — 暂未开放 |
-| 财务数据 | 个股资产负债表(数据源B) | `get_ch_ea_stock_fin_balance_sheet` | — 暂未开放 |
-| 财务数据 | 个股利润表(数据源B) | `get_ch_ea_stock_fin_income_statements` | — 暂未开放 |
-| 财务数据 | 个股现金流量表(数据源B) | `get_ch_ea_stock_fin_cash_flow` | — 暂未开放 |
-| 新闻资讯 | 重点资讯新闻 | `get_core_new` | ✅ 可测试 |
-| 新闻资讯 | 国内主要新闻 | `get_domestic_financial_news` | ✅ 可测试 |
-| 新闻资讯 | 国际主要新闻 | `get_global_financial_news` | ✅ 可测试 |
-| 新闻资讯 | 时评类新闻 | `get_options_news` | ✅ 可测试 |
-| 新闻资讯 | 个股新闻 | `get_ch_stock_month_news` | — 暂未开放 |
-| 新闻资讯 | 财经快讯(数据源sn) | `get_ch_sn_kx` | — 暂未开放 |
-| 新闻资讯 | 财经快讯(数据源A) | `get_ch_sa_kx` | — 暂未开放 |
-| 可转债 | 订阅可转债实时行情通道 | `subscribe_ch_kzz_stock_real` | — 暂未开放 |
-| 可转债 | 获取可转债实时行情 | `get_ch_kzz_cur_real` | — 暂未开放 |
-| 可转债 | 获取可转债列表 | `get_ch_kzz_stock` | — 暂未开放 |
-| 可转债 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — 暂未开放 |
-| 可转债 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — 暂未开放 |
-| 可转债 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — 暂未开放 |
-| 可转债 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — 暂未开放 |
-| 可转债 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — 暂未开放 |
-| 可转债 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — 暂未开放 |
-| 可转债 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — 暂未开放 |
-| 可转债 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — 暂未开放 |
-| 可转债 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — 暂未开放 |
-| 可转债 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — 暂未开放 |
-| 可转债 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — 暂未开放 |
-| 可转债 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — 暂未开放 |
-| 可转债 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — 暂未开放 |
-| 可转债 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — 暂未开放 |
-| ETF | 获取ETF基金列表 | `get_ch_etf_stock_list` | — 暂未开放 |
-| ETF | 获取ETF实时行情 | `get_ch_etf_real` | — 暂未开放 |
-| ETF | 获取ETF日K线 | `get_ch_etf_day_k` | — 暂未开放 |
-| ETF | 订阅ETF实时行情 | `subscribe_ch_etf_real` | — 暂未开放 |
-| 宏观数据 | 中国年度GDP同比增长率 | `get_ch_gdp_yearly_growth` | — 暂未开放 |
-| 宏观数据 | 中国季度GDP同比增长率 | `get_ch_gdp_quarter_rate` | — 暂未开放 |
-| 宏观数据 | 中国季度GDP环比增长率 | `get_ch_gdp_qoq_rate` | — 暂未开放 |
-| 宏观数据 | 中国GDP 季度数据 | `get_ch_gdp_quarter_value` | — 暂未开放 |
-| 宏观数据 | 中国GDP年度值 | `get_ch_gdp_year_value` | — 暂未开放 |
-| 宏观数据 | 汇丰制造业PMI终值  | `get_hsbc_pmi_final` | — 暂未开放 |
-| 宏观数据 | 汇丰制造业PMI初值 | `get_hsbc_pmi_preliminary` | — 暂未开放 |
-| 宏观数据 | 中国全社会用电量同比 | `get_ch_electricity_use_history` | — 暂未开放 |
-| 特色数据 | A股个股1分钟历史数据 | `a_stock_minute1_history` | — 暂未开放 |
-| 港股行情 | 订阅港股实时行情通道 | `subscribe_hk_stock_real` | — 暂未开放 |
-| 港股行情 | 获取港股实时行情 | `get_hk_stock_real` | — 暂未开放 |
-| 港股行情 | 订阅港股指数实时行情通道 | `subscribe_hk_market_real` | — 暂未开放 |
-| 港股行情 | 获取港股指数实时行情 | `get_hk_market_real` | — 暂未开放 |
-| 港股行情 | 港股股票列表 | `get_hk_stock` | — 暂未开放 |
-| 港股行情 | 港股个股历史日线 | `get_hk_stock_day_history` | — 暂未开放 |
-| 港股行情 | 港股个股历史周线 | `get_hk_stock_week_history` | — 暂未开放 |
-| 港股行情 | 港股个股历史月线 | `get_hk_stock_month_history` | — 暂未开放 |
-| 港股行情 | 港股指数历史日线 | `get_hk_market_history` | — 暂未开放 |
-| 港股行情 | 港股指数历史周线 | `get_hk_market_week_history` | — 暂未开放 |
-| 港股行情 | 港股指数历史月线 | `get_hk_market_month_history` | — 暂未开放 |
-| 港股行情 | 港股主要财务指标 | `get_hk_stock_main_fin_data` | — 暂未开放 |
-| 港股行情 | 港股资产负债表 | `get_hk_stock_balance_sheet` | — 暂未开放 |
-| 港股行情 | 港股利润表 | `get_hk_stock_profit_statement` | — 暂未开放 |
-| 港股行情 | 港股现金流表 | `get_hk_stock_cash_flow` | — 暂未开放 |
-| 美股行情 | 获取美股指数实时行情 | `get_us_market_real` | — 暂未开放 |
-| 美股行情 | 获取美股个股实时行情 | `get_us_stock_real` | — 暂未开放 |
-| 美股行情 | 订阅美股指数实时行情通道 | `subscribe_us_market_real` | — 暂未开放 |
-| 美股行情 | 订阅美股个股实时行情通道 | `subscribe_us_stock_real` | — 暂未开放 |
+| 个股数据 | 获取股票列表 | `get_ch_stock` | [在线测试](http://120.26.45.202/#/api/get_ch_stock) |
+| 个股数据 | 每日ST股信息 | `get_ch_stock_st_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_st_history) |
+| 个股数据 | 订阅实时行情通道 | `subscribe_ch_stock_real` | — |
+| 个股数据 | 订阅北证个股实时行情 | `subscribe_ch_bj_stock_real` | — |
+| 个股数据 | 获取所有个股实时行情 | `get_ch_stock_real` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_real) |
+| 个股数据 | 获取单只个股实时行情 | `get_ch_one_stock_real` | [在线测试](http://120.26.45.202/#/api/get_ch_one_stock_real) |
+| 个股数据 | 个股实时分钟K线 | `get_ch_stock_minute_real` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_minute_real) |
+| 个股数据 | 历史分钟数据 | `get_ch_stock_minute_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_minute_history) |
+| 个股数据 | 个股分时图 | `get_ch_stock_time_line` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_time_line) |
+| 个股数据 | 个股昨日分时图 | `get_ch_stock_time_line_yes` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_time_line_yes) |
+| 个股数据 | 个股五日分时 | `get_ch_stock_five_days_time_line` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_five_days_time_line) |
+| 个股数据 | 个股竞价分时数据 | `get_ch_stock_auction_time_line` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_auction_time_line) |
+| 个股数据 | 前复权日线 | `get_ch_stock_front_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_front_day_history) |
+| 个股数据 | 前复权周线 | `get_ch_stock_front_week_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_front_week_history) |
+| 个股数据 | 前复权月线 | `get_ch_stock_front_month_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_front_month_history) |
+| 个股数据 | 后复权日线 | `get_ch_stock_back_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_back_day_history) |
+| 个股数据 | 后复权周线 | `get_ch_stock_back_week_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_back_week_history) |
+| 个股数据 | 后复权月线 | `get_ch_stock_back_month_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_back_month_history) |
+| 个股数据 | 个股实时逐笔成交 | `get_ch_stock_transaction_real` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_transaction_real) |
+| 个股数据 | 历史分笔 | `get_ch_stock_transaction_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_transaction_history) |
+| 个股数据 | 十大股东 | `get_ch_stock_ten_holders` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_ten_holders) |
+| 个股数据 | 十大流通股东 | `get_ch_stock_ten_circulating_holders` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_ten_circulating_holders) |
+| 个股数据 | 股东人数历史 | `get_ch_stock_share_holder` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_share_holder) |
+| 个股数据 | 个股除权除息历史 | `get_ch_stock_dividend_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_dividend_history) |
+| 个股数据 | 年度高送转/分红 | `get_ch_year_high_stock_dividend` | [在线测试](http://120.26.45.202/#/api/get_ch_year_high_stock_dividend) |
+| 个股数据 | 年度解禁数据 | `get_ch_year_stock_lock_up` | [在线测试](http://120.26.45.202/#/api/get_ch_year_stock_lock_up) |
+| 个股数据 | 大宗交易历史 | `get_ch_stock_block_trading` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_block_trading) |
+| 个股数据 | 增减持历史 | `get_ch_stock_inc_or_dec` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_inc_or_dec) |
+| 个股数据 | 个股股本变化历史 | `get_ch_stock_share_capital` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_share_capital) |
+| 个股数据 | 个股一致行动人信息 | `get_ch_stock_pacs` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_pacs) |
+| 个股数据 | 个股公告 | `get_ch_stock_announce` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_announce) |
+| 个股数据 | 个股研报 | `get_ch_stock_research_report` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_research_report) |
+| 个股数据 | 历史暗盘资金 | `get_ch_stock_dark_rank_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_dark_rank_history) |
+| 个股数据 | 个股资金流明细历史 | `get_ch_stock_fund_flow_detail_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_fund_flow_detail_history) |
+| 个股数据 | 1日融资买入排行 | `get_ch_rz_buy_1_day` | [在线测试](http://120.26.45.202/#/api/get_ch_rz_buy_1_day) |
+| 个股数据 | 5日融资买入排行 | `get_ch_rz_buy_5_day` | [在线测试](http://120.26.45.202/#/api/get_ch_rz_buy_5_day) |
+| 个股数据 | 20日融资买入排行 | `get_ch_rz_buy_20_day` | [在线测试](http://120.26.45.202/#/api/get_ch_rz_buy_20_day) |
+| 个股数据 | 获取个股实时筹码峰数据 | `get_ch_stock_chip_data` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_chip_data) |
+| 个股数据 | 日内实时暗盘资金 | `get_ch_stock_dark_rank` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_dark_rank) |
+| 个股数据 | 主力评分数据 | `get_ch_stock_primer_info` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_primer_info) |
+| 个股数据 | 人气排名数据 | `get_ch_stock_attention_tank` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_attention_tank) |
+| 个股数据 | 个股资金流 | `get_ch_stock_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_fund_flow) |
+| 个股数据 | 不复权日线 | `get_ch_stock_none_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_none_day_history) |
+| 板块数据 | 获取概念板块列表 | `get_ch_concept` | [在线测试](http://120.26.45.202/#/api/get_ch_concept) |
+| 板块数据 | 获取行业板块列表 | `get_ch_industry` | [在线测试](http://120.26.45.202/#/api/get_ch_industry) |
+| 板块数据 | 订阅概念板块实时行情通道 | `subscribe_ch_concept_real` | — |
+| 板块数据 | 获取概念板块实时行情 | `get_ch_concept_real` | [在线测试](http://120.26.45.202/#/api/get_ch_concept_real) |
+| 板块数据 | 订阅行业板块实时行情通道 | `subscribe_ch_industry_real` | — |
+| 板块数据 | 获取行业板块实时行情 | `get_ch_industry_real` | [在线测试](http://120.26.45.202/#/api/get_ch_industry_real) |
+| 板块数据 | 概念板块日线 | `get_ch_concept_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_concept_day_history) |
+| 板块数据 | 概念板块周线 | `get_ch_concept_week_history` | [在线测试](http://120.26.45.202/#/api/get_ch_concept_week_history) |
+| 板块数据 | 概念板块月线 | `get_ch_concept_month_history` | [在线测试](http://120.26.45.202/#/api/get_ch_concept_month_history) |
+| 板块数据 | 行业板块日线 | `get_ch_industry_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_industry_day_history) |
+| 板块数据 | 行业板块周线 | `get_ch_industry_week_history` | [在线测试](http://120.26.45.202/#/api/get_ch_industry_week_history) |
+| 板块数据 | 行业板块月线 | `get_ch_industry_month_history` | [在线测试](http://120.26.45.202/#/api/get_ch_industry_month_history) |
+| 板块数据 | 获取A数据源概念板块列表 | `get_ch_sa_concept_list` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_concept_list) |
+| 板块数据 | 获取A数据源概念板块实时行情 | `get_ch_sa_concept_real` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_concept_real) |
+| 板块数据 | 获取A数据源概念板块日K线 | `get_ch_sa_concept_day_k` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_concept_day_k) |
+| 板块数据 | 订阅A概念板块实时行情 | `subscribe_ch_sa_concept_real` | — |
+| 板块数据 | 获取A数据源行业板块列表 | `get_ch_sa_industry_list` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_industry_list) |
+| 板块数据 | 获取A数据源行业板块实时行情 | `get_ch_sa_industry_real` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_industry_real) |
+| 板块数据 | 获取A数据源行业板块日K线 | `get_ch_sa_industry_day_k` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_industry_day_k) |
+| 板块数据 | 订阅A行业板块实时行情 | `subscribe_ch_sa_industry_real` | — |
+| 板块数据 | 订阅A概念板块实时资金流 | `subscribe_ch_sa_concept_money_flow` | — |
+| 板块数据 | 订阅A行业板块实时资金流 | `subscribe_ch_sa_industry_money_flow` | — |
+| 指数数据 | 指数日线 | `get_ch_market_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_market_day_history) |
+| 指数数据 | 指数周线 | `get_ch_market_week_history` | [在线测试](http://120.26.45.202/#/api/get_ch_market_week_history) |
+| 指数数据 | 指数月线 | `get_ch_market_month_history` | [在线测试](http://120.26.45.202/#/api/get_ch_market_month_history) |
+| 指数数据 | 沪深300成分股权重 | `get_ch_hs300_constituent_weight_history` | [在线测试](http://120.26.45.202/#/api/get_ch_hs300_constituent_weight_history) |
+| 指数数据 | 上证50成分股权重 | `get_ch_sz50_constituent_weight_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sz50_constituent_weight_history) |
+| 指数数据 | 中证500成分股权重 | `get_ch_zz500_constituent_weight_history` | [在线测试](http://120.26.45.202/#/api/get_ch_zz500_constituent_weight_history) |
+| 指数数据 | 中证1000成分股权重 | `get_ch_zz1000_constituent_weight_history` | [在线测试](http://120.26.45.202/#/api/get_ch_zz1000_constituent_weight_history) |
+| 指数数据 | 涨跌停数量历史 | `get_ch_limit_up_down` | [在线测试](http://120.26.45.202/#/api/get_ch_limit_up_down) |
+| 指数数据 | 交易日涨跌分布时序数据 | `get_ch_zd_map_history` | [在线测试](http://120.26.45.202/#/api/get_ch_zd_map_history) |
+| 指数数据 | 涨停股历史数据 | `get_ch_zt_stock_history` | [在线测试](http://120.26.45.202/#/api/get_ch_zt_stock_history) |
+| 指数数据 | 交易日涨停股信息 | `get_ch_lb_stock_history_history` | [在线测试](http://120.26.45.202/#/api/get_ch_lb_stock_history) |
+| 指数数据 | 龙虎榜数据 | `get_lhb_data` | [在线测试](http://120.26.45.202/#/api/get_lhb_data) |
+| 指数数据 | 交易日涨跌停时序数据 | `get_ch_limit_up_down_history` | [在线测试](http://120.26.45.202/#/api/get_ch_limit_up_down_history) |
+| 指数数据 | 上交所每日统计信息 | `get_sh_market_daily_info` | [在线测试](http://120.26.45.202/#/api/get_sh_market_daily_info) |
+| 指数数据 | 上交所每周统计信息 | `get_sh_market_week_info` | [在线测试](http://120.26.45.202/#/api/get_sh_market_week_info) |
+| 指数数据 | 上交所每月统计信息 | `get_sh_market_month_info` | [在线测试](http://120.26.45.202/#/api/get_sh_market_month_info) |
+| 指数数据 | 交易日全天成交额数据 | `get_ch_market_amount_curve_history` | [在线测试](http://120.26.45.202/#/api/get_ch_market_amount_curve_history) |
+| 指数数据 | 全市场PE/PB 日数据历史 | `get_ch_market_pe_pb_day_history` | [在线测试](http://120.26.45.202/#/api/get_ch_market_pe_pb_day_history) |
+| 指数数据 | 全市场PE/PB 月数据历史 | `get_ch_market_pe_pb_month_history` | [在线测试](http://120.26.45.202/#/api/get_ch_market_pe_pb_month_history) |
+| 指数数据 | 市场每个交易日涨跌平数量 | `get_ch_day_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_day_zd_count_history) |
+| 指数数据 | 上证A股每个交易日涨跌平数量 | `get_ch_sh_day_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sh_day_zd_count_history) |
+| 指数数据 | 深圳A股每个交易日涨跌平数量 | `get_ch_sz_day_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sz_day_zd_count_history) |
+| 指数数据 | 创业板每个交易日涨跌平数量 | `get_ch_cyb_day_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_cyb_day_zd_count_history) |
+| 指数数据 | 科创板每个交易日涨跌平数量 | `get_ch_kcb_day_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_kcb_day_zd_count_history) |
+| 指数数据 | 北证每个交易日涨跌平数量 | `get_ch_bj_day_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_bj_day_zd_count_history) |
+| 指数数据 | 市场每个交易周涨跌平数量 | `get_ch_week_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_week_zd_count_history) |
+| 指数数据 | 上证A股每个交易周涨跌平数量 | `get_ch_sh_week_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sh_week_zd_count_history) |
+| 指数数据 | 深圳A股每个交易周涨跌平数量 | `get_ch_sz_week_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sz_week_zd_count_history) |
+| 指数数据 | 创业板每个交易周涨跌平数量 | `get_ch_cyb_week_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_cyb_week_zd_count_history) |
+| 指数数据 | 科创板每个交易周涨跌平数量 | `get_ch_kcb_week_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_kcb_week_zd_count_history) |
+| 指数数据 | 北证每个交易周涨跌平数量 | `get_ch_bj_week_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_bj_week_zd_count_history) |
+| 指数数据 | 市场每个交易月涨跌平数量 | `get_ch_month_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_month_zd_count_history) |
+| 指数数据 | 上证A股每个交易月涨跌平数量 | `get_ch_sh_month_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sh_month_zd_count_history) |
+| 指数数据 | 深圳A股每个交易月涨跌平数量 | `get_ch_sz_month_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_sz_month_zd_count_history) |
+| 指数数据 | 创业板每个交易月涨跌平数量 | `get_ch_cyb_month_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_cyb_month_zd_count_history) |
+| 指数数据 | 科创板每个交易月涨跌平数量 | `get_ch_kcb_month_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_kcb_month_zd_count_history) |
+| 指数数据 | 北证每个交易月涨跌平数量 | `get_ch_bj_month_zd_count_history` | [在线测试](http://120.26.45.202/#/api/get_ch_bj_month_zd_count_history) |
+| 指数数据 | 订阅指数实时行情通道 | `subscribe_ch_market_real` | — |
+| 指数数据 | 获取指数实时行情 | `get_ch_market_real` | [在线测试](http://120.26.45.202/#/api/get_ch_market_real) |
+| 指数数据 | 市场实时涨跌停数量 | `get_ch_today_limit_up_down` | [在线测试](http://120.26.45.202/#/api/get_ch_today_limit_up_down) |
+| 指数数据 | 市场实时涨跌分布时序数据 | `get_ch_market_zd_map` | [在线测试](http://120.26.45.202/#/api/get_ch_market_zd_map) |
+| 指数数据 | 涨停股实时信息 | `get_ch_today_zt_stock` | [在线测试](http://120.26.45.202/#/api/get_ch_today_zt_stock) |
+| 指数数据 | 市场实时涨停股列表 | `get_ch_today_lb_stock` | [在线测试](http://120.26.45.202/#/api/get_ch_today_lb_stock) |
+| 指数数据 | 市场全天实时成交额 | `get_ch_market_amount_curve` | [在线测试](http://120.26.45.202/#/api/get_ch_market_amount_curve) |
+| 指数数据 | 获取融资融券余额 | `get_rzrq_balance` | [在线测试](http://120.26.45.202/#/api/get_rzrq_balance) |
+| 指数数据 | 全市场买卖对比 | `get_ch_all_market_bear_compare` | [在线测试](http://120.26.45.202/#/api/get_ch_all_market_bear_compare) |
+| 指数数据 | 上证买卖对比 | `get_ch_sh_market_bear_compare` | [在线测试](http://120.26.45.202/#/api/get_ch_sh_market_bear_compare) |
+| 指数数据 | 深证买卖对比 | `get_ch_sz_market_bear_compare` | [在线测试](http://120.26.45.202/#/api/get_ch_sz_market_bear_compare) |
+| 指数数据 | 创业板买卖对比 | `get_ch_cyb_market_bear_compare` | [在线测试](http://120.26.45.202/#/api/get_ch_cyb_market_bear_compare) |
+| 指数数据 | 科创板买卖对比 | `get_ch_kcb_market_bear_compare` | [在线测试](http://120.26.45.202/#/api/get_ch_kcb_market_bear_compare) |
+| 指数数据 | 北证买卖对比 | `get_ch_bj_market_bear_compare` | [在线测试](http://120.26.45.202/#/api/get_ch_bj_market_bear_compare) |
+| 指数数据 | 市场资金流历史 | `get_ch_market_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_market_fund_flow) |
+| 指数数据 | A股交易日历 | `get_ch_calendar` | [在线测试](http://120.26.45.202/#/api/get_ch_calendar) |
+| 指数数据 | 南向资金（港股通） | `get_south_bound` | [在线测试](http://120.26.45.202/#/api/get_south_bound) |
+| Level2数据 | 订阅Level2实时数据通道 | `subscribe_ch_l2_data_real` | — |
+| Level2数据 | 获取Level2实时数据 | `get_ch_l2_data_cur_real` | [在线测试](http://120.26.45.202/#/api/get_ch_l2_data_cur_real) |
+| Level2数据 | 订阅大单数据(DDE)通道 | `subscribe_ch_ddx_data_real` | — |
+| Level2数据 | 获取大单数据(DDE) | `get_ch_ddx_data_cur_real` | [在线测试](http://120.26.45.202/#/api/get_ch_ddx_data_cur_real) |
+| Level2数据 | 获取个股历史大单历史数据 | `get_ch_stock_ddx_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_ddx_history) |
+| Level2数据 | 个股DDE实时数据 | `get_ch_stock_ea_dde` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_ea_dde) |
+| Level2数据 | 全量逐笔成交明细 | `subscribe_ch_l2_transaction_all` | — |
+| Level2数据 | 全量十档行情 | `subscribe_ch_l2_depth_all` | — |
+| Level2数据 | 个股千档数据 | `get_ch_stock_thousand_level_order` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_thousand_level_order) |
+| Level2数据 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — |
+| Level2数据 | 个股实时大单成交明细 | `get_ch_stock_big_order` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_big_order) |
+| Level2数据 | 个股l2分价成交明细 | `get_ch_stock_price_summarize` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_price_summarize) |
+| Level2数据 | 个股l2分价成交明细历史 | `get_ch_stock_price_summarize_history` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_price_summarize_history) |
+| Level2数据 | 个股实时资金流数据 | `get_ch_stock_l2_fund_flow_sa` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_l2_fund_flow_sa) |
+| Level2数据 | 个股实时资金流通道 | `subscribe_ch_l2_stock_money_flow_all` | — |
+| Level2数据 | 获取所有个股实时资金流列表 | `get_ch_all_stock_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_all_stock_fund_flow) |
+| Level2数据 | 市场实时资金流数据 | `get_ch_all_market_l2_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_all_market_l2_fund_flow) |
+| Level2数据 | 上证指数实时资金流数据 | `get_ch_sh_market_l2_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_sh_market_l2_fund_flow) |
+| Level2数据 | 深圳市场实时资金流数据 | `get_ch_sz_market_l2_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_sz_market_l2_fund_flow) |
+| Level2数据 | 创业板实时资金流数据 | `get_ch_cyb_market_l2_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_cyb_market_l2_fund_flow) |
+| Level2数据 | 科创板实时资金流数据 | `get_ch_kcb_market_l2_fund_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_kcb_market_l2_fund_flow) |
+| Level2数据 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — |
+| Level2数据 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — |
+| Level2数据 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — |
+| Level2数据 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — |
+| Level2数据 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — |
+| Level2数据 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — |
+| Level2数据 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — |
+| Level2数据 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — |
+| Level2数据 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — |
+| Level2数据 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — |
+| Level2数据 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — |
+| Level2数据 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — |
+| Level2数据 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — |
+| 财务数据 | 利润表 | `get_ch_stock_income_statement` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_income_statement) |
+| 财务数据 | 现金流表 | `get_ch_stock_cash_flow_statement` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_cash_flow_statement) |
+| 财务数据 | 财务主表 | `get_ch_stock_financial_indicators` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_financial_indicators) |
+| 财务数据 | 资产负债表 | `get_ch_stock_balance_sheet` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_balance_sheet) |
+| 财务数据 | 财务辅助表 | `get_ch_stock_auxiliary_data` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_auxiliary_data) |
+| 财务数据 | 股东表 | `get_ch_stock_share_capital_and_shareholders` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_share_capital_and_shareholders) |
+| 财务数据 | 业绩预告 | `get_ch_stock_net_profit` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_net_profit) |
+| 财务数据 | 财务核心指标(数据源C) | `get_ch_si_stock_fin_key_indicators` | [在线测试](http://120.26.45.202/#/api/get_ch_si_stock_fin_key_indicators) |
+| 财务数据 | 利润表(数据源C) | `get_ch_si_stock_fin_income_statements` | [在线测试](http://120.26.45.202/#/api/get_ch_si_stock_fin_income_statements) |
+| 财务数据 | 资产负债表(数据源C) | `get_ch_si_stock_fin_balance_sheet` | [在线测试](http://120.26.45.202/#/api/get_ch_si_stock_fin_balance_sheet) |
+| 财务数据 | 现金流表(数据源C) | `get_ch_si_stock_fin_cash_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_si_stock_fin_cash_flow) |
+| 财务数据 | 个股财务核心指标(数据源B) | `get_ch_ea_stock_fin_key_indicators` | [在线测试](http://120.26.45.202/#/api/get_ch_ea_stock_fin_key_indicators) |
+| 财务数据 | 个股资产负债表(数据源B) | `get_ch_ea_stock_fin_balance_sheet` | [在线测试](http://120.26.45.202/#/api/get_ch_ea_stock_fin_balance_sheet) |
+| 财务数据 | 个股利润表(数据源B) | `get_ch_ea_stock_fin_income_statements` | [在线测试](http://120.26.45.202/#/api/get_ch_ea_stock_fin_income_statements) |
+| 财务数据 | 个股现金流量表(数据源B) | `get_ch_ea_stock_fin_cash_flow` | [在线测试](http://120.26.45.202/#/api/get_ch_ea_stock_fin_cash_flow) |
+| 新闻资讯 | 重点资讯新闻 | `get_core_new` | [在线测试](http://120.26.45.202/#/api/get_core_new) |
+| 新闻资讯 | 国内主要新闻 | `get_domestic_financial_news` | [在线测试](http://120.26.45.202/#/api/get_domestic_financial_news) |
+| 新闻资讯 | 国际主要新闻 | `get_global_financial_news` | [在线测试](http://120.26.45.202/#/api/get_global_financial_news) |
+| 新闻资讯 | 时评类新闻 | `get_options_news` | [在线测试](http://120.26.45.202/#/api/get_options_news) |
+| 新闻资讯 | 个股新闻 | `get_ch_stock_month_news` | [在线测试](http://120.26.45.202/#/api/get_ch_stock_month_news) |
+| 新闻资讯 | 财经快讯(数据源sn) | `get_ch_sn_kx` | [在线测试](http://120.26.45.202/#/api/get_ch_sn_kx) |
+| 新闻资讯 | 财经快讯(数据源A) | `get_ch_sa_kx` | [在线测试](http://120.26.45.202/#/api/get_ch_sa_kx) |
+| 可转债 | 订阅可转债实时行情通道 | `subscribe_ch_kzz_stock_real` | — |
+| 可转债 | 获取可转债实时行情 | `get_ch_kzz_cur_real` | [在线测试](http://120.26.45.202/#/api/get_ch_kzz_cur_real) |
+| 可转债 | 获取可转债列表 | `get_ch_kzz_stock` | [在线测试](http://120.26.45.202/#/api/get_ch_kzz_stock) |
+| 可转债 | 逐笔还原通道 | `subscribe_ch_stock_l2_trans` | — |
+| 可转债 | 逐笔委托通道 | `subscribe_ch_stock_l2_order_ex` | — |
+| 可转债 | 竞价匹配通道 | `subscribe_ch_stock_l2_auction` | — |
+| 可转债 | 逐笔还原回放通道 | `subscribe_ch_stock_l2_replay_trans` | — |
+| 可转债 | 逐笔委托回放通道 | `subscribe_ch_stock_l2_replay_order` | — |
+| 可转债 | 竞价匹配回放通道 | `subscribe_ch_stock_l2_replay_auction` | — |
+| 可转债 | 订阅个股千档行情 | `subscribe_ch_stock_thousand_level` | — |
+| 可转债 | 订阅个股逐笔还原（按代码） | `ch_sub_trans_ex` | — |
+| 可转债 | 订阅个股逐笔委托（按代码） | `ch_sub_order_ex` | — |
+| 可转债 | 订阅个股竞价匹配（按代码） | `ch_sub_auction_ex` | — |
+| 可转债 | 订阅个股千档（按代码） | `ch_stock_sub_thousand_level` | — |
+| 可转债 | 回放个股逐笔还原（按代码） | `replay_ch_stock_tran` | — |
+| 可转债 | 回放个股逐笔委托（按代码） | `replay_ch_stock_order` | — |
+| 可转债 | 回放个股竞价匹配（按代码） | `replay_ch_stock_auction` | — |
+| ETF | 获取ETF基金列表 | `get_ch_etf_stock_list` | [在线测试](http://120.26.45.202/#/api/get_ch_etf_stock_list) |
+| ETF | 获取ETF实时行情 | `get_ch_etf_real` | [在线测试](http://120.26.45.202/#/api/get_ch_etf_real) |
+| ETF | 获取ETF日K线 | `get_ch_etf_day_k` | [在线测试](http://120.26.45.202/#/api/get_ch_etf_day_k) |
+| ETF | 订阅ETF实时行情 | `subscribe_ch_etf_real` | — |
+| 宏观数据 | 中国年度GDP同比增长率 | `get_ch_gdp_yearly_growth` | [在线测试](http://120.26.45.202/#/api/get_ch_gdp_yearly_growth) |
+| 宏观数据 | 中国季度GDP同比增长率 | `get_ch_gdp_quarter_rate` | [在线测试](http://120.26.45.202/#/api/get_ch_gdp_quarter_rate) |
+| 宏观数据 | 中国季度GDP环比增长率 | `get_ch_gdp_qoq_rate` | [在线测试](http://120.26.45.202/#/api/get_ch_gdp_qoq_rate) |
+| 宏观数据 | 中国GDP 季度数据 | `get_ch_gdp_quarter_value` | [在线测试](http://120.26.45.202/#/api/get_ch_gdp_quarter_value) |
+| 宏观数据 | 中国GDP年度值 | `get_ch_gdp_year_value` | [在线测试](http://120.26.45.202/#/api/get_ch_gdp_year_value) |
+| 宏观数据 | 汇丰制造业PMI终值  | `get_hsbc_pmi_final` | [在线测试](http://120.26.45.202/#/api/get_hsbc_pmi_final) |
+| 宏观数据 | 汇丰制造业PMI初值 | `get_hsbc_pmi_preliminary` | [在线测试](http://120.26.45.202/#/api/get_hsbc_pmi_preliminary) |
+| 宏观数据 | 中国全社会用电量同比 | `get_ch_electricity_use_history` | [在线测试](http://120.26.45.202/#/api/get_ch_electricity_use_history) |
+| 特色数据 | A股个股1分钟历史数据 | `a_stock_minute1_history` | — |
+| 港股行情 | 订阅港股实时行情通道 | `subscribe_hk_stock_real` | — |
+| 港股行情 | 获取港股实时行情 | `get_hk_stock_real` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_real) |
+| 港股行情 | 订阅港股指数实时行情通道 | `subscribe_hk_market_real` | — |
+| 港股行情 | 获取港股指数实时行情 | `get_hk_market_real` | [在线测试](http://120.26.45.202/#/api/get_hk_market_real) |
+| 港股行情 | 港股股票列表 | `get_hk_stock` | [在线测试](http://120.26.45.202/#/api/get_hk_stock) |
+| 港股行情 | 港股个股历史日线 | `get_hk_stock_day_history` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_day_history) |
+| 港股行情 | 港股个股历史周线 | `get_hk_stock_week_history` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_week_history) |
+| 港股行情 | 港股个股历史月线 | `get_hk_stock_month_history` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_month_history) |
+| 港股行情 | 港股指数历史日线 | `get_hk_market_history` | [在线测试](http://120.26.45.202/#/api/get_hk_market_history) |
+| 港股行情 | 港股指数历史周线 | `get_hk_market_week_history` | [在线测试](http://120.26.45.202/#/api/get_hk_market_week_history) |
+| 港股行情 | 港股指数历史月线 | `get_hk_market_month_history` | [在线测试](http://120.26.45.202/#/api/get_hk_market_month_history) |
+| 港股行情 | 港股主要财务指标 | `get_hk_stock_main_fin_data` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_main_fin_data) |
+| 港股行情 | 港股资产负债表 | `get_hk_stock_balance_sheet` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_balance_sheet) |
+| 港股行情 | 港股利润表 | `get_hk_stock_profit_statement` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_profit_statement) |
+| 港股行情 | 港股现金流表 | `get_hk_stock_cash_flow` | [在线测试](http://120.26.45.202/#/api/get_hk_stock_cash_flow) |
+| 美股行情 | 获取美股指数实时行情 | `get_us_market_real` | [在线测试](http://120.26.45.202/#/api/get_us_market_real) |
+| 美股行情 | 获取美股个股实时行情 | `get_us_stock_real` | [在线测试](http://120.26.45.202/#/api/get_us_stock_real) |
+| 美股行情 | 订阅美股指数实时行情通道 | `subscribe_us_market_real` | — |
+| 美股行情 | 订阅美股个股实时行情通道 | `subscribe_us_stock_real` | — |
 
 ## 汇总
 - 目录条目（apis.json）：**224**
 - 独立接口数：**210**（14 个 Level2 接口跨「Level2数据/可转债」双分类挂载）
-- 已开放可测试：**21**（含文末补充 1 个，合计 22 个已开放）
-- 暂未开放（按独立接口计）：**189**
 - 类型分布（按目录条目）：request **189** / subscribe **34** / data **1**
 - 覆盖市场：中国、美国、香港
-
-## 已开放接口（22 个，公开 key 可用）
-- `get_ch_all_market_bear_compare`
-- `get_ch_concept`
-- `get_ch_concept_day_history`
-- `get_ch_concept_real`
-- `get_ch_industry`
-- `get_ch_industry_day_history`
-- `get_ch_industry_real`
-- `get_ch_limit_up_down`
-- `get_ch_market_day_history`
-- `get_ch_market_fund_flow`
-- `get_ch_market_real`
-- `get_ch_one_stock_real`
-- `get_ch_stock`
-- `get_ch_stock_front_day_history`
-- `get_ch_stock_minute_history`
-- `get_ch_stock_real`
-- `get_core_new`
-- `get_domestic_financial_news`
-- `get_global_financial_news`
-- `get_lhb_data`
-- `get_options_news`
-
-> 说明：`get_ch_stock_ddx_data()` 对应主题 `chDdxStockData`，已在 `panda_stock.py` 实现且纳入开放范围，但未出现在 `apis.json` 接口目录中，故上表未计其行，此处单列。
-
 
 ## 接口返回字段详情
 
 ### 获取股票列表 — `get_ch_stock`
-分类：个股数据 ｜ 可测试：✅
+分类：个股数据
 
   - `name` (string)：股票名称
   - `total_shares` (number)：总股本(股)
@@ -290,14 +262,14 @@
   - `today_dr` (integer)：今日是否除权除息（1 是 / 0 否）
 
 ### 每日ST股信息 — `get_ch_stock_st_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `reason` (string)：加ST/加*ST
   - `change_date` (string)：变更为ST股时间
   - `code` (string)：个股代码
 
 ### 订阅实时行情通道 — `subscribe_ch_stock_real`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：数据时间，格式 yyyy-MM-dd HH:mm:ss
   - `code` (string)：
@@ -322,7 +294,7 @@
   - `pb` (number)：市净率
 
 ### 订阅北证个股实时行情 — `subscribe_ch_bj_stock_real`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：数据时间，格式 yyyy-MM-dd HH:mm:ss
   - `close` (number)：当前价（元）
@@ -348,7 +320,7 @@
   - `sell_file_vol` (array<number>)：
 
 ### 获取所有个股实时行情 — `get_ch_stock_real`
-分类：个股数据 ｜ 可测试：✅
+分类：个股数据
 
   - `time` (string)：数据时间，格式 yyyy-MM-dd HH:mm:ss
   - `code` (string)：
@@ -373,7 +345,7 @@
   - `pb` (number)：市净率
 
 ### 获取单只个股实时行情 — `get_ch_one_stock_real`
-分类：个股数据 ｜ 可测试：✅
+分类：个股数据
 
   - `time` (string)：时间
   - `code` (string)：
@@ -407,7 +379,7 @@
   - `l2_order_tick_num` (integer)：
 
 ### 个股实时分钟K线 — `get_ch_stock_minute_real`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `code` (string)：个股代码
   - `minutes` (string)：查询的分钟数
@@ -415,7 +387,7 @@
   - `data` (array)：分钟数据list，各个字段信息如下
 
 ### 历史分钟数据 — `get_ch_stock_minute_history`
-分类：个股数据 ｜ 可测试：✅
+分类：个股数据
 
   - `code` (string)：个股代码
   - `data` (array<object>)：分钟数据list，各字段信息如下
@@ -429,7 +401,7 @@
   - `date` (string)：查询的年月信息
 
 ### 个股分时图 — `get_ch_stock_time_line`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：时间
   - `price` (number)：价格
@@ -437,7 +409,7 @@
   - `volume` (number)：成交量。单位：股
 
 ### 个股昨日分时图 — `get_ch_stock_time_line_yes`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：时间
   - `price` (number)：价格
@@ -445,7 +417,7 @@
   - `volume` (number)：成交量。单位：股
 
 ### 个股五日分时 — `get_ch_stock_five_days_time_line`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：时间
   - `price` (number)：价格
@@ -453,7 +425,7 @@
   - `volume` (number)：成交量。单位：股
 
 ### 个股竞价分时数据 — `get_ch_stock_auction_time_line`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：时间
   - `price` (number)：集合竞价撮合价
@@ -461,7 +433,7 @@
   - `unmat` (number)：未匹配数量。数值为正，有买单成交不了，买盘剩余。数值为负，有卖单成交不了，卖盘有剩余。单位：股
 
 ### 前复权日线 — `get_ch_stock_front_day_history`
-分类：个股数据 ｜ 可测试：✅
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -473,7 +445,7 @@
   - `date` (string)：日期
 
 ### 前复权周线 — `get_ch_stock_front_week_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -486,7 +458,7 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 前复权月线 — `get_ch_stock_front_month_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -499,7 +471,7 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 后复权日线 — `get_ch_stock_back_day_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -511,7 +483,7 @@
   - `date` (string)：日期
 
 ### 后复权周线 — `get_ch_stock_back_week_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -524,7 +496,7 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 后复权月线 — `get_ch_stock_back_month_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -537,7 +509,7 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 个股实时逐笔成交 — `get_ch_stock_transaction_real`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `code` (string)：个股代码
   - `date` (string)：日期
@@ -548,7 +520,7 @@
       - `buy_or_sell` (integer)：买卖方向（0=买盘，1=卖盘）
 
 ### 历史分笔 — `get_ch_stock_transaction_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `time` (string)：时间
   - `price` (number)：价格
@@ -556,7 +528,7 @@
   - `buy_or_sell` (integer)：买卖方向  0 买盘  1 卖盘
 
 ### 十大股东 — `get_ch_stock_ten_holders`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `report_name` (string)：报告期名称
   - `holders` (array<object>)：十大股东列表
@@ -573,7 +545,7 @@
   - `total_ownership_percent` (number)：十大股东总持股比例
 
 ### 十大流通股东 — `get_ch_stock_ten_circulating_holders`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `report_name` (string)：报告期名称
   - `holders` (array<object>)：十大股东列表
@@ -590,13 +562,13 @@
   - `total_ownership_percent` (number)：十大股东总持股比例
 
 ### 股东人数历史 — `get_ch_stock_share_holder`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `holder_count` (string)：股东人数(户)
   - `date` (string)：日期
 
 ### 个股除权除息历史 — `get_ch_stock_dividend_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `type` (integer)：类型 1 除权除息 2 扩/缩股 3 配股调整
@@ -606,7 +578,7 @@
   - `share_bonus` (number)：送股数量
 
 ### 年度高送转/分红 — `get_ch_year_high_stock_dividend`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `code` (string)：股票代码
   - `name` (string)：股票名称
@@ -621,7 +593,7 @@
   - `stock_dividend` (number)：送股(每10股)
 
 ### 年度解禁数据 — `get_ch_year_stock_lock_up`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `name` (string)：股票名称
   - `expiration_date` (string)：解禁日期
@@ -633,34 +605,34 @@
   - `code` (string)：个股代码
 
 ### 大宗交易历史 — `get_ch_stock_block_trading`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `price` (number)：成交价
   - `amount` (number)：成交金额(万元)
   - `date` (string)：日期
 
 ### 增减持历史 — `get_ch_stock_inc_or_dec`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `price` (number)：成交均价，如未披露价格，该值为0
   - `count` (string)：增减持数量(股)，负数表示减持
 
 ### 个股股本变化历史 — `get_ch_stock_share_capital`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `total_shares` (number)：总股本(股)
   - `circulating_shares` (number)：流通股本(股)
 
 ### 个股一致行动人信息 — `get_ch_stock_pacs`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `stock_code` (string)：股票代码
   - `dates` (array<string>)：日期列表
 
 ### 个股公告 — `get_ch_stock_announce`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `data` (list)：日内发布的公告列表数据
@@ -673,7 +645,7 @@
   - `content` (string)：公告内容
 
 ### 个股研报 — `get_ch_stock_research_report`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `reports` (array<object>)：当天发布的研报数据表
@@ -683,7 +655,7 @@
       - `content` (string)：研报内容
 
 ### 历史暗盘资金 — `get_ch_stock_dark_rank_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `value` (array<object>)：个股列表
@@ -692,7 +664,7 @@
       - `amount` (number)：暗盘成交金额。单位：元
 
 ### 个股资金流明细历史 — `get_ch_stock_fund_flow_detail_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `change_percent` (number)：涨跌幅(%)
@@ -729,7 +701,7 @@
   - `small_net_buy_amount` (number)：小单净买入金额(万元)
 
 ### 1日融资买入排行 — `get_ch_rz_buy_1_day`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `data` (array<object>)：融资买入列表
@@ -739,7 +711,7 @@
       - `rz_balance` (number)：融资余额（万元）
 
 ### 5日融资买入排行 — `get_ch_rz_buy_5_day`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `data` (array<object>)：融资买入列表(含code/name/rz_amount/rz_balance)
@@ -752,7 +724,7 @@
       - `margin_balance` (number)：两融余额(万元)
 
 ### 20日融资买入排行 — `get_ch_rz_buy_20_day`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `data` (array<object>)：融资买入列表(含code/name/rz_amount/rz_balance)
@@ -765,7 +737,7 @@
       - `margin_balance` (number)：两融余额(万元)
 
 ### 获取个股实时筹码峰数据 — `get_ch_stock_chip_data`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close_profit` (number)：收盘获利比例。需要乘100变成百分比例
   - `avg_cost` (number)：收盘平均成本
@@ -785,7 +757,7 @@
           - `cost50` (number)：
 
 ### 日内实时暗盘资金 — `get_ch_stock_dark_rank`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `date` (string)：日期
   - `value` (array<object>)：个股列表
@@ -794,7 +766,7 @@
       - `amount` (number)：暗盘成交额。单元：元
 
 ### 主力评分数据 — `get_ch_stock_primer_info`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `total_score` (number)：综合评分
   - `score_change` (number)：评分较上一日变动
@@ -825,14 +797,14 @@
       - `focus_total` (integer)：参与排名总数
 
 ### 人气排名数据 — `get_ch_stock_attention_tank`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `market_rank` (number)：全市场人气排名
   - `classified_rank` (number)：行业内人气排名
   - `date` (string)：日期
 
 ### 个股资金流 — `get_ch_stock_fund_flow`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `primer_amount_ratio` (number)：主力净流入占比
   - `xl_order_net_amount` (number)：超大单净额(元)
@@ -846,7 +818,7 @@
   - `primer_net_amount` (number)：主力净流入(元)
 
 ### 不复权日线 — `get_ch_stock_none_day_history`
-分类：个股数据 ｜ 可测试：—
+分类：个股数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -859,21 +831,21 @@
   - `turnover` (number)：换手率（%）
 
 ### 获取概念板块列表 — `get_ch_concept`
-分类：板块数据 ｜ 可测试：✅
+分类：板块数据
 
   - `name` (string)：板块名称
   - `stocks` (array<string>)：成分股股票代码列表
   - `code` (string)：概念板块对应的代码
 
 ### 获取行业板块列表 — `get_ch_industry`
-分类：板块数据 ｜ 可测试：✅
+分类：板块数据
 
   - `name` (string)：板块名称
   - `stocks` (array<string>)：成分股股票代码列表
   - `code` (string)：行业板块代码
 
 ### 订阅概念板块实时行情通道 — `subscribe_ch_concept_real`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -893,7 +865,7 @@
   - `limit_down_count` (integer)：跌停数量
 
 ### 获取概念板块实时行情 — `get_ch_concept_real`
-分类：板块数据 ｜ 可测试：✅
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -913,7 +885,7 @@
   - `limit_down_count` (integer)：跌停数量
 
 ### 订阅行业板块实时行情通道 — `subscribe_ch_industry_real`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -933,7 +905,7 @@
   - `limit_down_count` (integer)：跌停数量
 
 ### 获取行业板块实时行情 — `get_ch_industry_real`
-分类：板块数据 ｜ 可测试：✅
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -953,7 +925,7 @@
   - `limit_down_count` (integer)：跌停数量
 
 ### 概念板块日线 — `get_ch_concept_day_history`
-分类：板块数据 ｜ 可测试：✅
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -965,7 +937,7 @@
   - `date` (string)：日期
 
 ### 概念板块周线 — `get_ch_concept_week_history`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `date` (string)：日期
   - `open` (number)：开盘价
@@ -977,7 +949,7 @@
   - `amount` (number)：成交额(万元)
 
 ### 概念板块月线 — `get_ch_concept_month_history`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -990,7 +962,7 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 行业板块日线 — `get_ch_industry_day_history`
-分类：板块数据 ｜ 可测试：✅
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1002,7 +974,7 @@
   - `date` (string)：日期
 
 ### 行业板块周线 — `get_ch_industry_week_history`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1015,7 +987,7 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 行业板块月线 — `get_ch_industry_month_history`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1028,14 +1000,14 @@
   - `trading_days` (number)：周期内交易天数
 
 ### 获取A数据源概念板块列表 — `get_ch_sa_concept_list`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `name` (string)：板块名称
   - `code` (string)：概念板块对应的代码
   - `stocks` (array<string>)：成分股代码列表
 
 ### 获取A数据源概念板块实时行情 — `get_ch_sa_concept_real`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -1050,7 +1022,7 @@
   - `time` (string)：行情时间
 
 ### 获取A数据源概念板块日K线 — `get_ch_sa_concept_day_k`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1062,7 +1034,7 @@
   - `date` (string)：日期
 
 ### 订阅A概念板块实时行情 — `subscribe_ch_sa_concept_real`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -1077,14 +1049,14 @@
   - `time` (string)：行情时间
 
 ### 获取A数据源行业板块列表 — `get_ch_sa_industry_list`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `name` (string)：板块名称
   - `code` (string)：行业板块代码
   - `stocks` (array<string>)：成分股代码列表
 
 ### 获取A数据源行业板块实时行情 — `get_ch_sa_industry_real`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -1099,7 +1071,7 @@
   - `time` (string)：行情时间
 
 ### 获取A数据源行业板块日K线 — `get_ch_sa_industry_day_k`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1111,7 +1083,7 @@
   - `date` (string)：日期
 
 ### 订阅A行业板块实时行情 — `subscribe_ch_sa_industry_real`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `name` (string)：板块名称
@@ -1126,7 +1098,7 @@
   - `time` (string)：行情时间
 
 ### 订阅A概念板块实时资金流 — `subscribe_ch_sa_concept_money_flow`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `time` (string)：数据时间
@@ -1146,7 +1118,7 @@
   - `pct_20d` (number)：近20日主力净流速（%）
 
 ### 订阅A行业板块实时资金流 — `subscribe_ch_sa_industry_money_flow`
-分类：板块数据 ｜ 可测试：—
+分类：板块数据
 
   - `code` (string)：板块代码
   - `time` (string)：数据时间
@@ -1166,7 +1138,7 @@
   - `pct_20d` (number)：近20日主力净流速（%）
 
 ### 指数日线 — `get_ch_market_day_history`
-分类：指数数据 ｜ 可测试：✅
+分类：指数数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1178,7 +1150,7 @@
   - `date` (string)：日期
 
 ### 指数周线 — `get_ch_market_week_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1191,7 +1163,7 @@
   - `trading_days` (integer)：周期内交易天数
 
 ### 指数月线 — `get_ch_market_month_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -1204,7 +1176,7 @@
   - `trading_days` (integer)：周期内交易天数
 
 ### 沪深300成分股权重 — `get_ch_hs300_constituent_weight_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `stocks` (array<object>)：成分股列表
@@ -1212,7 +1184,7 @@
       - `weight` (number)：权重
 
 ### 上证50成分股权重 — `get_ch_sz50_constituent_weight_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `weight` (number)：权重数值
   - `code` (string)：个股代码
@@ -1222,7 +1194,7 @@
       - `weight` (number)：权重数值
 
 ### 中证500成分股权重 — `get_ch_zz500_constituent_weight_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `weight` (number)：权重数值
   - `code` (string)：个股代码
@@ -1232,7 +1204,7 @@
       - `weight` (number)：权重数值
 
 ### 中证1000成分股权重 — `get_ch_zz1000_constituent_weight_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `weight` (number)：权重数值
   - `code` (string)：个股代码
@@ -1242,7 +1214,7 @@
       - `weight` (number)：权重数值
 
 ### 涨跌停数量历史 — `get_ch_limit_up_down`
-分类：指数数据 ｜ 可测试：✅
+分类：指数数据
 
   - `limit_up` (number)：涨停数量
   - `limit_down` (number)：跌停数量
@@ -1251,7 +1223,7 @@
   - `date` (string)：日期
 
 ### 交易日涨跌分布时序数据 — `get_ch_zd_map_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `time` (string)：时间
   - `up_7_10` (integer)：涨幅7%~10%
@@ -1267,7 +1239,7 @@
   - `down_over_10` (integer)：跌幅>10%
 
 ### 涨停股历史数据 — `get_ch_zt_stock_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `stocks` (array<object>)：涨停股列表
@@ -1286,7 +1258,7 @@
       - `ai_content` (string)：AI 解读涨停原因
 
 ### 交易日涨停股信息 — `get_ch_lb_stock_history_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `today_lb_ratio` (number)：当日连板晋级率
   - `stocks` (array<object>)：涨停个股列表
@@ -1295,7 +1267,7 @@
       - `lb_days` (integer)：连板天数
 
 ### 龙虎榜数据 — `get_lhb_data`
-分类：指数数据 ｜ 可测试：✅
+分类：指数数据
 
   - `name` (string)：个股名称
   - `code` (string)：个股代码
@@ -1323,7 +1295,7 @@
       - `net_amount` (number)：净买额
 
 ### 交易日涨跌停时序数据 — `get_ch_limit_up_down_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `rise` (number)：涨停数量
@@ -1333,7 +1305,7 @@
   - `tradetime` (string)：时间
 
 ### 上交所每日统计信息 — `get_sh_market_daily_info`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `a_stock` (dict)：上证A股信息字典，各字段信息如下
       - `total_value` (number)：总市值(亿元)
@@ -1374,14 +1346,14 @@
   - `date` (string)：日期
 
 ### 上交所每周统计信息 — `get_sh_market_week_info`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `begin_date` (string)：周期开始日期
   - `end_date` (string)：周期结束日期
   - `query_date` (string)：查询日期
 
 ### 上交所每月统计信息 — `get_sh_market_month_info`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `a_stock` (dict)：上证A股信息字典，各字段信息如下
       - `low_vol` (number)：最低成交量(亿股)
@@ -1459,13 +1431,13 @@
   - `query_date` (string)：
 
 ### 交易日全天成交额数据 — `get_ch_market_amount_curve_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `time` (string)：时间
   - `amount` (number)：成交额
 
 ### 全市场PE/PB 日数据历史 — `get_ch_market_pe_pb_day_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `pe` (number)：市场市盈率(不包含亏损股)
@@ -1473,7 +1445,7 @@
   - `pb` (number)：市场市净率
 
 ### 全市场PE/PB 月数据历史 — `get_ch_market_pe_pb_month_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `pe` (number)：市场市盈率(不包含亏损股)
@@ -1481,7 +1453,7 @@
   - `pb` (number)：市场市净率
 
 ### 市场每个交易日涨跌平数量 — `get_ch_day_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1489,7 +1461,7 @@
   - `pp` (number)：平盘数量
 
 ### 上证A股每个交易日涨跌平数量 — `get_ch_sh_day_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1497,7 +1469,7 @@
   - `pp` (number)：平盘数量
 
 ### 深圳A股每个交易日涨跌平数量 — `get_ch_sz_day_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1505,7 +1477,7 @@
   - `pp` (number)：平盘数量
 
 ### 创业板每个交易日涨跌平数量 — `get_ch_cyb_day_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1513,7 +1485,7 @@
   - `pp` (number)：平盘数量
 
 ### 科创板每个交易日涨跌平数量 — `get_ch_kcb_day_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1521,7 +1493,7 @@
   - `pp` (number)：平盘数量
 
 ### 北证每个交易日涨跌平数量 — `get_ch_bj_day_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1529,7 +1501,7 @@
   - `pp` (number)：平盘数量
 
 ### 市场每个交易周涨跌平数量 — `get_ch_week_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (integer)：上涨数量
@@ -1537,7 +1509,7 @@
   - `pp` (integer)：平盘数量
 
 ### 上证A股每个交易周涨跌平数量 — `get_ch_sh_week_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨
@@ -1545,7 +1517,7 @@
   - `pp` (number)：平盘
 
 ### 深圳A股每个交易周涨跌平数量 — `get_ch_sz_week_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1553,7 +1525,7 @@
   - `pp` (number)：平盘数量
 
 ### 创业板每个交易周涨跌平数量 — `get_ch_cyb_week_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1561,7 +1533,7 @@
   - `pp` (number)：平盘数量
 
 ### 科创板每个交易周涨跌平数量 — `get_ch_kcb_week_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1569,7 +1541,7 @@
   - `pp` (number)：平盘数量
 
 ### 北证每个交易周涨跌平数量 — `get_ch_bj_week_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1577,7 +1549,7 @@
   - `pp` (number)：平盘数量
 
 ### 市场每个交易月涨跌平数量 — `get_ch_month_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1585,7 +1557,7 @@
   - `pp` (number)：平盘数量
 
 ### 上证A股每个交易月涨跌平数量 — `get_ch_sh_month_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1593,7 +1565,7 @@
   - `pp` (number)：平盘数量
 
 ### 深圳A股每个交易月涨跌平数量 — `get_ch_sz_month_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1601,7 +1573,7 @@
   - `pp` (number)：平盘数量
 
 ### 创业板每个交易月涨跌平数量 — `get_ch_cyb_month_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1609,7 +1581,7 @@
   - `pp` (number)：平盘数量
 
 ### 科创板每个交易月涨跌平数量 — `get_ch_kcb_month_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1617,7 +1589,7 @@
   - `pp` (number)：平盘数量
 
 ### 北证每个交易月涨跌平数量 — `get_ch_bj_month_zd_count_history`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `sz` (number)：上涨数量
@@ -1625,7 +1597,7 @@
   - `pp` (number)：平盘数量
 
 ### 订阅指数实时行情通道 — `subscribe_ch_market_real`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `code` (string)：指数代码
   - `name` (string)：指数名称
@@ -1643,7 +1615,7 @@
   - `down_count` (integer)：下跌数量
 
 ### 获取指数实时行情 — `get_ch_market_real`
-分类：指数数据 ｜ 可测试：✅
+分类：指数数据
 
   - `code` (string)：指数代码
   - `name` (string)：指数名称
@@ -1661,7 +1633,7 @@
   - `down_count` (integer)：下跌数量
 
 ### 市场实时涨跌停数量 — `get_ch_today_limit_up_down`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期 (YYYY-MM-DD)
   - `rise` (integer)：涨停家数
@@ -1671,7 +1643,7 @@
   - `tradetime` (string)：时间点
 
 ### 市场实时涨跌分布时序数据 — `get_ch_market_zd_map`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `time` (string)：时间
   - `up_over_10` (number)：涨幅>10%
@@ -1687,7 +1659,7 @@
   - `down_over_10` (number)：跌幅>10%
 
 ### 涨停股实时信息 — `get_ch_today_zt_stock`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `stocks` (array<object>)：涨停股列表
@@ -1706,7 +1678,7 @@
       - `lb_flag` (integer)：是否为连板股。1代表是，0 代表非
 
 ### 市场实时涨停股列表 — `get_ch_today_lb_stock`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `update_time` (string)：时间
   - `yes_lb_ratio` (integer)：昨日连板晋级率
@@ -1717,7 +1689,7 @@
       - `name` (string)：个股名称
 
 ### 市场全天实时成交额 — `get_ch_market_amount_curve`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `today` (array<object>)：当日成交额数据
       - `time` (string)：时间
@@ -1727,56 +1699,56 @@
       - `amount` (integer)：成交额
 
 ### 获取融资融券余额 — `get_rzrq_balance`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期
   - `rz_balance` (number)：融资余额(万元)
   - `rq_balance` (number)：融券余额(万元)
 
 ### 全市场买卖对比 — `get_ch_all_market_bear_compare`
-分类：指数数据 ｜ 可测试：✅
+分类：指数数据
 
   - `tradetime` (string)：时间
   - `bid` (number)：买一金额
   - `ask` (number)：卖一金额
 
 ### 上证买卖对比 — `get_ch_sh_market_bear_compare`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `tradetime` (string)：时间
   - `bid` (number)：买一金额
   - `ask` (number)：卖一金额
 
 ### 深证买卖对比 — `get_ch_sz_market_bear_compare`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `tradetime` (string)：时间
   - `bid` (number)：买一金额
   - `ask` (number)：卖一金额
 
 ### 创业板买卖对比 — `get_ch_cyb_market_bear_compare`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `tradetime` (string)：时间
   - `bid` (number)：买一金额
   - `ask` (number)：卖一金额
 
 ### 科创板买卖对比 — `get_ch_kcb_market_bear_compare`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `tradetime` (string)：时间
   - `bid` (number)：买一金额
   - `ask` (number)：卖一金额
 
 ### 北证买卖对比 — `get_ch_bj_market_bear_compare`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `tradetime` (string)：时间
   - `bid` (number)：买一金额
   - `ask` (number)：卖一金额
 
 ### 市场资金流历史 — `get_ch_market_fund_flow`
-分类：指数数据 ｜ 可测试：✅
+分类：指数数据
 
   - `xl_order_net_amount` (number)：超大单净额(元)
   - `big_order_net_amount` (number)：大单净额(元)
@@ -1790,13 +1762,13 @@
   - `primer_net_amount` (number)：主机净额
 
 ### A股交易日历 — `get_ch_calendar`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：日期 YYYY-MM-DD
   - `is_open` (number)：是否交易日：1=开市，0=休市
 
 ### 南向资金（港股通） — `get_south_bound`
-分类：指数数据 ｜ 可测试：—
+分类：指数数据
 
   - `date` (string)：数据日期 YYYY-MM-DD
   - `update_time` (string)：快照更新时间 HH:MM:SS
@@ -1837,7 +1809,7 @@
           - `net` (number)：累计净买入（元）
 
 ### 订阅Level2实时数据通道 — `subscribe_ch_l2_data_real`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `action_amount` (number)：当日竞价成交金额（万元）
   - `pre_action_amount` (number)：昨日竞价成交金额（万元）
@@ -1854,7 +1826,7 @@
   - `dt_price` (string)：
 
 ### 获取Level2实时数据 — `get_ch_l2_data_cur_real`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `action_amount` (number)：当日竞价成交金额（万元）
   - `pre_action_amount` (number)：昨日竞价成交金额（万元）
@@ -1871,7 +1843,7 @@
   - `dt_price` (string)：
 
 ### 订阅大单数据(DDE)通道 — `subscribe_ch_ddx_data_real`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `ddx` (number)：当日DDX（大单动向）
   - `ddy` (number)：当日DDY（涨跌动因）
@@ -1896,7 +1868,7 @@
   - `xl_odd_sell_ratio` (number)：超大单卖出金额占总成交额比例
 
 ### 获取大单数据(DDE) — `get_ch_ddx_data_cur_real`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `ddx` (number)：当日DDX（大单动向）
   - `ddy` (number)：当日DDY（涨跌动因）
@@ -1921,7 +1893,7 @@
   - `xl_odd_sell_ratio` (number)：超大单卖出金额占总成交额比例
 
 ### 获取个股历史大单历史数据 — `get_ch_stock_ddx_history`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `ddx` (number)：当天ddx
   - `ddy` (number)：当天ddy
@@ -1946,7 +1918,7 @@
   - `small_odd_sell_ratio` (number)：小单卖出金额占总成交额比例
 
 ### 个股DDE实时数据 — `get_ch_stock_ea_dde`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：个股代码
   - `name` (string)：个股名称
@@ -1962,7 +1934,7 @@
   - `red_continue` (number)：近期ddx 连续为正的天数
 
 ### 全量逐笔成交明细 — `subscribe_ch_l2_transaction_all`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `id` (string)：成交编号
   - `time` (string)：时间
@@ -1973,7 +1945,7 @@
   - `sell_order_id` (number)：卖方委托号
 
 ### 全量十档行情 — `subscribe_ch_l2_depth_all`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：个股代码
   - `name` (string)：个股名称
@@ -1996,7 +1968,7 @@
       - `volume` (number)：挂单量
 
 ### 个股千档数据 — `get_ch_stock_thousand_level_order`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `buy` (object)：买方数据
       - `total_vol` (number)：买方挂单总量（手）
@@ -2022,7 +1994,7 @@
           - `details` (array<number>)：该档每笔挂单量明细（手）
 
 ### 订阅个股千档行情 — `subscribe_ch_stock_thousand_level`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：个股代码
   - `depth` (object)：服务端报告的总档位深度
@@ -2038,7 +2010,7 @@
       - `volume` (integer)：该档挂单量
 
 ### 个股实时大单成交明细 — `get_ch_stock_big_order`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `ticktime` (string)：时间
   - `price` (number)：成交价
@@ -2047,7 +2019,7 @@
   - `kind` (string)：成交类型。U 主动买入，D 主动卖出，E 中性
 
 ### 个股l2分价成交明细 — `get_ch_stock_price_summarize`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `price` (string)：成交价格
   - `vol` (string)：成交量(股)
@@ -2057,13 +2029,13 @@
   - `s_vol` (string)：主动卖量(股)
 
 ### 个股l2分价成交明细历史 — `get_ch_stock_price_summarize_history`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `date` (string)：日期
   - `val` (array<number>)：分家数据列表
 
 ### 个股实时资金流数据 — `get_ch_stock_l2_fund_flow_sa`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `time` (string)：时间
   - `super_big_net_amt` (number)：超大单净额。单位：元
@@ -2074,7 +2046,7 @@
   - `change_pct` (number)：涨跌幅
 
 ### 个股实时资金流通道 — `subscribe_ch_l2_stock_money_flow_all`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `symbol` (string)：带交易所前缀代码
   - `code` (string)：6位股票代码
@@ -2106,7 +2078,7 @@
   - `mf_20d` (number)：近20日累计主力净流入（元）
 
 ### 获取所有个股实时资金流列表 — `get_ch_all_stock_fund_flow`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `symbol` (string)：股票符号
   - `code` (string)：股票代码
@@ -2138,7 +2110,7 @@
   - `mf_20d` (number)：主力资金流向（20日）
 
 ### 市场实时资金流数据 — `get_ch_all_market_l2_fund_flow`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `minline` (array<object>)：当日分时累计净流入序列，每分钟一条（09:30~15:00）
       - `time` (string)：时间 HH:MM:SS
@@ -2158,7 +2130,7 @@
       - `small_out` (number)：小单累计卖出额（元）
 
 ### 上证指数实时资金流数据 — `get_ch_sh_market_l2_fund_flow`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `time` (string)：时间
   - `date` (string)：日期
@@ -2176,7 +2148,7 @@
   - `small_out` (number)：小单卖出金额。单位：元
 
 ### 深圳市场实时资金流数据 — `get_ch_sz_market_l2_fund_flow`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `time` (string)：时间
   - `date` (string)：日期
@@ -2194,7 +2166,7 @@
   - `small_out` (number)：小单卖出金额。单位：元
 
 ### 创业板实时资金流数据 — `get_ch_cyb_market_l2_fund_flow`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `time` (string)：时间
   - `date` (string)：日期
@@ -2212,7 +2184,7 @@
   - `small_out` (number)：小单卖出金额。单位：元
 
 ### 科创板实时资金流数据 — `get_ch_kcb_market_l2_fund_flow`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `time` (string)：时间
   - `date` (string)：日期
@@ -2230,7 +2202,7 @@
   - `small_out` (number)：小单卖出金额。单位：元
 
 ### 逐笔还原通道 — `subscribe_ch_stock_l2_trans`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：6 位个股代码
   - `id` (number)：成交序号
@@ -2246,7 +2218,7 @@
   - `sell_vol` (number)：卖方委托量（股）
 
 ### 逐笔还原回放通道 — `subscribe_ch_stock_l2_replay_trans`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：6 位代码
   - `n` (integer)：本批记录数
@@ -2265,7 +2237,7 @@
       - `sell_vol` (integer)：卖方委托量（股）
 
 ### 逐笔委托通道 — `subscribe_ch_stock_l2_order_ex`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：6 位个股代码
   - `id` (number)：委托序号
@@ -2275,7 +2247,7 @@
   - `vol` (number)：委托量（股）
 
 ### 逐笔委托回放通道 — `subscribe_ch_stock_l2_replay_order`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：6 位代码
   - `n` (integer)：本批记录数
@@ -2288,7 +2260,7 @@
       - `vol` (integer)：委托量（股）
 
 ### 竞价匹配通道 — `subscribe_ch_stock_l2_auction`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：代码
   - `time` (string)：快照时间
@@ -2309,7 +2281,7 @@
   - `chart` (array)：折线
 
 ### 竞价匹配回放通道 — `subscribe_ch_stock_l2_replay_auction`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `code` (string)：6 位代码
   - `n` (integer)：本批条数
@@ -2345,42 +2317,42 @@
           - `[3]` (integer)：量（股）
 
 ### 订阅个股逐笔还原（按代码） — `ch_sub_trans_ex`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 订阅个股逐笔委托（按代码） — `ch_sub_order_ex`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 订阅个股竞价匹配（按代码） — `ch_sub_auction_ex`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 订阅个股千档（按代码） — `ch_stock_sub_thousand_level`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 回放个股逐笔还原（按代码） — `replay_ch_stock_tran`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 回放个股逐笔委托（按代码） — `replay_ch_stock_order`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 回放个股竞价匹配（按代码） — `replay_ch_stock_auction`
-分类：Level2数据 ｜ 可测试：—
+分类：Level2数据
 
   - `result` (array)：订阅注册结果，成功返回空列表
 
 ### 利润表 — `get_ch_stock_income_statement`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `net_profit_adjusted` (number)：扣除非经常性损益后的净利润
   - `tag_time` (string)：报告期
@@ -2436,7 +2408,7 @@
   - `non_operating_expenses` (number)：
 
 ### 现金流表 — `get_ch_stock_cash_flow_statement`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `announce_time` (string)：公告日期
   - `tag_time` (string)：报告期
@@ -2514,7 +2486,7 @@
   - `cash_for_bond_issuance` (number)：发行债券支付的现金(金融类)
 
 ### 财务主表 — `get_ch_stock_financial_indicators`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `announce_time` (string)：公告日期
   - `tag_time` (string)：报告期
@@ -2601,7 +2573,7 @@
   - `financial_total_score` (number)：财务总评分
 
 ### 资产负债表 — `get_ch_stock_balance_sheet`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `announce_time` (string)：公告日期
   - `tag_time` (string)：报告期
@@ -2685,7 +2657,7 @@
   - `financing_receivables` (number)：应收款项融资
 
 ### 财务辅助表 — `get_ch_stock_auxiliary_data`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `announce_time` (string)：公告日期
   - `tag_time` (string)：报告期
@@ -2723,7 +2695,7 @@
   - `discontinued_operations_profit` (number)：终止经营净利润
 
 ### 股东表 — `get_ch_stock_share_capital_and_shareholders`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `announce_time` (string)：公告日期
   - `tag_time` (string)：报告期
@@ -2773,7 +2745,7 @@
   - `employee_count` (integer)：员工总数(人)
 
 ### 业绩预告 — `get_ch_stock_net_profit`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `name` (string)：股票名称
   - `tag_date` (string)：公告日期
@@ -2786,7 +2758,7 @@
   - `code` (string)：个股代码
 
 ### 财务核心指标(数据源C) — `get_ch_si_stock_fin_key_indicators`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `report_period` (string)：报告期, YYYY-MM-DD
   - `report_name` (string)：报告名称
@@ -2933,7 +2905,7 @@
   - `upps_tongbi` (number)：upps 同比
 
 ### 利润表(数据源C) — `get_ch_si_stock_fin_income_statements`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `report_period` (string)：报告期, YYYY-MM-DD
   - `report_name` (string)：报告名称
@@ -3098,7 +3070,7 @@
   - `valuechgloss_tongbi` (number)：valuechgloss 同比
 
 ### 资产负债表(数据源C) — `get_ch_si_stock_fin_balance_sheet`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `report_period` (string)：报告期, YYYY-MM-DD
   - `report_name` (string)：报告名称
@@ -3379,7 +3351,7 @@
   - `warliabrese_tongbi` (number)：warliabrese 同比
 
 ### 现金流表(数据源C) — `get_ch_si_stock_fin_cash_flow`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `report_period` (string)：报告期, YYYY-MM-DD
   - `report_name` (string)：报告名称
@@ -3512,7 +3484,7 @@
   - `withinvgetcash_tongbi` (number)：withinvgetcash 同比
 
 ### 个股财务核心指标(数据源B) — `get_ch_ea_stock_fin_key_indicators`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `basic_eps` (number)：基本每股收益(元) BASIC_EPS
   - `diluted_eps` (number)：稀释每股收益(元) DILUTED_EPS
@@ -3550,7 +3522,7 @@
   - `report_type` (string)：报告类型
 
 ### 个股资产负债表(数据源B) — `get_ch_ea_stock_fin_balance_sheet`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `secucode` (string)：股票代码(带市场)
   - `report_date` (string)：报告日期
@@ -3611,7 +3583,7 @@
   - `report_name` (string)：
 
 ### 个股利润表(数据源B) — `get_ch_ea_stock_fin_income_statements`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `secucode` (string)：股票代码(带市场)
   - `report_date` (string)：报告日期
@@ -3629,7 +3601,7 @@
   - `deduct_parent_netprofit` (number)：扣非归母净利润(元)
 
 ### 个股现金流量表(数据源B) — `get_ch_ea_stock_fin_cash_flow`
-分类：财务数据 ｜ 可测试：—
+分类：财务数据
 
   - `secucode` (string)：股票代码(带市场)
   - `report_date` (string)：报告日期
@@ -3643,7 +3615,7 @@
   - `pay_staff_cash` (number)：
 
 ### 重点资讯新闻 — `get_core_new`
-分类：新闻资讯 ｜ 可测试：✅
+分类：新闻资讯
 
   - `key` ()：values
   - `date` (string)：查询日期
@@ -3656,7 +3628,7 @@
   - `new_id` (string)：
 
 ### 国内主要新闻 — `get_domestic_financial_news`
-分类：新闻资讯 ｜ 可测试：✅
+分类：新闻资讯
 
   - `key` ()：values
   - `date` (string)：查询日期
@@ -3669,7 +3641,7 @@
   - `new_id` (string)：
 
 ### 国际主要新闻 — `get_global_financial_news`
-分类：新闻资讯 ｜ 可测试：✅
+分类：新闻资讯
 
   - `key` ()：values
   - `date` (string)：查询日期
@@ -3682,7 +3654,7 @@
   - `new_id` (string)：
 
 ### 时评类新闻 — `get_options_news`
-分类：新闻资讯 ｜ 可测试：✅
+分类：新闻资讯
 
   - `key` ()：values
   - `date` (string)：查询日期
@@ -3695,7 +3667,7 @@
   - `new_id` (string)：
 
 ### 个股新闻 — `get_ch_stock_month_news`
-分类：新闻资讯 ｜ 可测试：—
+分类：新闻资讯
 
   - `title` (string)：标题
   - `date` (string)：查询日期
@@ -3703,7 +3675,7 @@
   - `new_id` (string)：
 
 ### 财经快讯(数据源sn) — `get_ch_sn_kx`
-分类：新闻资讯 ｜ 可测试：—
+分类：新闻资讯
 
   - `date` (string)：日期 YYYY-MM-DD
   - `data` (array<object>)：
@@ -3717,7 +3689,7 @@
       - `is_top` (integer)：
 
 ### 财经快讯(数据源A) — `get_ch_sa_kx`
-分类：新闻资讯 ｜ 可测试：—
+分类：新闻资讯
 
   - `date` (string)：日期
   - `data` (array<object>)：
@@ -3731,7 +3703,7 @@
       - `is_top` (integer)：
 
 ### 订阅可转债实时行情通道 — `subscribe_ch_kzz_stock_real`
-分类：可转债 ｜ 可测试：—
+分类：可转债
 
   - `time` (string)：数据时间
   - `code` (string)：
@@ -3757,7 +3729,7 @@
   - `l2_order_tick_num` (integer)：L2逐笔委托数
 
 ### 获取可转债实时行情 — `get_ch_kzz_cur_real`
-分类：可转债 ｜ 可测试：—
+分类：可转债
 
   - `time` (string)：数据时间
   - `code` (string)：
@@ -3783,7 +3755,7 @@
   - `l2_order_tick_num` (integer)：L2逐笔委托数
 
 ### 获取可转债列表 — `get_ch_kzz_stock`
-分类：可转债 ｜ 可测试：—
+分类：可转债
 
   - `code` (string)：可转债代码
   - `name` (string)：可转债名称
@@ -3813,7 +3785,7 @@
   - `put_date` (string)：
 
 ### 获取ETF基金列表 — `get_ch_etf_stock_list`
-分类：ETF ｜ 可测试：—
+分类：ETF
 
   - `code` (string)：代码
   - `name` (string)：名称
@@ -3827,7 +3799,7 @@
   - `track_index_symbol` (string)：跟踪指数代码
 
 ### 获取ETF实时行情 — `get_ch_etf_real`
-分类：ETF ｜ 可测试：—
+分类：ETF
 
   - `code` (string)：代码
   - `name` (string)：名称
@@ -3868,7 +3840,7 @@
   - `after_amount` (number)：
 
 ### 获取ETF日K线 — `get_ch_etf_day_k`
-分类：ETF ｜ 可测试：—
+分类：ETF
 
   - `close` (number)：收盘价
   - `open` (number)：开盘价
@@ -3880,7 +3852,7 @@
   - `date` (string)：日期
 
 ### 订阅ETF实时行情 — `subscribe_ch_etf_real`
-分类：ETF ｜ 可测试：—
+分类：ETF
 
   - `code` (string)：代码
   - `name` (string)：名称
@@ -3921,7 +3893,7 @@
   - `after_amount` (number)：
 
 ### 中国年度GDP同比增长率 — `get_ch_gdp_yearly_growth`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一次公布的年度GDP增速
   - `consensus` (string)：市场预测的年度GDP增速（通常无预期）
@@ -3931,7 +3903,7 @@
   - `date` (string)：数据对应的统计周期
 
 ### 中国季度GDP同比增长率 — `get_ch_gdp_quarter_rate`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一次公布的季度GDP同比增速
   - `consensus` (string)：市场预测的季度GDP同比增速（空表示无预期）
@@ -3941,7 +3913,7 @@
   - `date` (string)：数据对应的统计周期
 
 ### 中国季度GDP环比增长率 — `get_ch_gdp_qoq_rate`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一次公布的季度GDP环比增速
   - `consensus` (string)：市场预测的季度GDP环比增速（通常无预期）
@@ -3951,7 +3923,7 @@
   - `date` (string)：数据对应的统计周期
 
 ### 中国GDP 季度数据 — `get_ch_gdp_quarter_value`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一季度GDP总量，单位：亿
   - `date` (string)：数据对应的统计周期
@@ -3961,7 +3933,7 @@
   - `revised` (string)：对前值的修正值（通常无修正）
 
 ### 中国GDP年度值 — `get_ch_gdp_year_value`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一季度GDP总量，单位：亿
   - `date` (string)：数据对应的统计周期
@@ -3971,7 +3943,7 @@
   - `revised` (string)：对前值的修正值（通常无修正）
 
 ### 汇丰制造业PMI终值  — `get_hsbc_pmi_final`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一次公布的汇丰制造业PMI终值
   - `date` (string)：数据对应的统计周期
@@ -3981,7 +3953,7 @@
   - `revised` (string)：对前值的修正值（空表示未修正）
 
 ### 汇丰制造业PMI初值 — `get_hsbc_pmi_preliminary`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `previous` (string)：上一次公布的汇丰制造业PMI初值
   - `date` (string)：数据对应的统计周期
@@ -3991,7 +3963,7 @@
   - `revised` (string)：对前值的修正值（空表示未修正）
 
 ### 中国全社会用电量同比 — `get_ch_electricity_use_history`
-分类：宏观数据 ｜ 可测试：—
+分类：宏观数据
 
   - `tag_date` (string)：发布日期
   - `attache_date` (string)：数据所属月份
@@ -4000,12 +3972,12 @@
   - `except_val` (string)：预期值
 
 ### A股个股1分钟历史数据 — `a_stock_minute1_history`
-分类：特色数据 ｜ 可测试：—
+分类：特色数据
 
   - （该接口无结构化返回字段定义）
 
 ### 订阅港股实时行情通道 — `subscribe_hk_stock_real`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `code` (string)：代码（指数如 HSI.QQZS，个股如 02942.HK）
   - `latest` (number)：最新价
@@ -4017,7 +3989,7 @@
   - `prev_close` (number)：昨收
 
 ### 获取港股实时行情 — `get_hk_stock_real`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `code` (string)：代码（指数如 HSI.QQZS，个股如 02942.HK）
   - `latest` (number)：最新价
@@ -4029,7 +4001,7 @@
   - `prev_close` (number)：昨收
 
 ### 订阅港股指数实时行情通道 — `subscribe_hk_market_real`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `code` (string)：代码（指数如 HSI.QQZS，个股如 02942.HK）
   - `latest` (number)：最新价
@@ -4041,7 +4013,7 @@
   - `prev_close` (number)：昨收
 
 ### 获取港股指数实时行情 — `get_hk_market_real`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `code` (string)：代码（指数如 HSI.QQZS，个股如 02942.HK）
   - `latest` (number)：最新价
@@ -4053,7 +4025,7 @@
   - `prev_close` (number)：昨收
 
 ### 港股股票列表 — `get_hk_stock`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `name` (string)：
   - `code` (string)：个股代码
@@ -4061,7 +4033,7 @@
   - `time_to_market` (string)：上市日期
 
 ### 港股个股历史日线 — `get_hk_stock_day_history`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `close` (number)：
   - `open` (number)：开盘价
@@ -4073,7 +4045,7 @@
   - `date` (string)：日期
 
 ### 港股个股历史周线 — `get_hk_stock_week_history`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `close` (number)：
   - `open` (number)：开盘价
@@ -4086,7 +4058,7 @@
   - `trading_days` (integer)：周内交易天数
 
 ### 港股个股历史月线 — `get_hk_stock_month_history`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `close` (number)：
   - `open` (number)：开盘价
@@ -4099,7 +4071,7 @@
   - `trading_days` (integer)：周内交易天数
 
 ### 港股指数历史日线 — `get_hk_market_history`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `close` (number)：
   - `open` (number)：开盘价
@@ -4111,7 +4083,7 @@
   - `date` (string)：日期
 
 ### 港股指数历史周线 — `get_hk_market_week_history`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `close` (number)：
   - `open` (number)：开盘价
@@ -4124,7 +4096,7 @@
   - `trading_days` (integer)：周内交易天数
 
 ### 港股指数历史月线 — `get_hk_market_month_history`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `close` (number)：
   - `open` (number)：开盘价
@@ -4137,7 +4109,7 @@
   - `trading_days` (integer)：周内交易天数
 
 ### 港股主要财务指标 — `get_hk_stock_main_fin_data`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `basic_eps` (number)：
   - `diluted_eps` (number)：稀释每股收益(元)
@@ -4175,7 +4147,7 @@
   - `report_type` (string)：
 
 ### 港股资产负债表 — `get_hk_stock_balance_sheet`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `property_plant_equipment` (number)：
   - `investment_property` (number)：投资物业
@@ -4229,7 +4201,7 @@
   - `total_equity_non_current_liabilities` (number)：
 
 ### 港股利润表 — `get_hk_stock_profit_statement`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `report_date` (string)：
   - `report_type` (string)：报告类型
@@ -4261,7 +4233,7 @@
   - `currency` (string)：
 
 ### 港股现金流表 — `get_hk_stock_cash_flow`
-分类：港股行情 ｜ 可测试：—
+分类：港股行情
 
   - `report_date` (string)：
   - `report_type` (string)：报告类型
@@ -4315,22 +4287,21 @@
   - `opening_cash_equivalents` (number)：
 
 ### 获取美股指数实时行情 — `get_us_market_real`
-分类：美股行情 ｜ 可测试：—
+分类：美股行情
 
   - （该接口无结构化返回字段定义）
 
 ### 获取美股个股实时行情 — `get_us_stock_real`
-分类：美股行情 ｜ 可测试：—
+分类：美股行情
 
   - （该接口无结构化返回字段定义）
 
 ### 订阅美股指数实时行情通道 — `subscribe_us_market_real`
-分类：美股行情 ｜ 可测试：—
+分类：美股行情
 
   - （该接口无结构化返回字段定义）
 
 ### 订阅美股个股实时行情通道 — `subscribe_us_stock_real`
-分类：美股行情 ｜ 可测试：—
+分类：美股行情
 
   - （该接口无结构化返回字段定义）
-

@@ -16,9 +16,10 @@ pandaData 提供基于 NATS 的 A股 数据通道：行情、资金流、DDX、A
 客户端模块 `panda_stock`（Python）。鉴权方式为 **phone + nid**（NATS 用户/密码）。
 
 ```python
+import os
 from panda_stock import PandaStock
 
-ps = PandaStock(phone="pandastock", nid="pandastock")
+ps = PandaStock(phone=os.environ["PANDA_PHONE"], nid=os.environ["PANDA_NID"])
 ps.connect_server()
 ```
 
@@ -50,5 +51,5 @@ ps.connect_server()
 
 ## 注意
 
-- 公共测试账号：`phone="pandastock"` / `nid="pandastock"`，按 IP 限频、限接口；正式/高频请申请专属 phone/nid。
+- 查看数据截面请使用[在线测试入口](docs/online-data.md)；程序接入使用自己的授权凭证。
 - 计费、配额、接口开放范围由 pandaData 服务端（NATS 网关）统一管控。

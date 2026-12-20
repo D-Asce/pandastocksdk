@@ -3,8 +3,8 @@
     "panda-stock": {
       "command": "pandastock-mcp",
       "env": {
-        "PANDA_PHONE": "pandastock",
-        "PANDA_NID": "pandastock"
+        "PANDA_PHONE": "YOUR_AUTHORIZED_PHONE",
+        "PANDA_NID": "YOUR_AUTHORIZED_NID"
       }
     }
   }

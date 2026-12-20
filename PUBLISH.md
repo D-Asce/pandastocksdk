@@ -196,7 +196,7 @@ Smithery 支持从 GitHub 仓库自动索引：
 
 > 提交描述统一口径（**不要再出现 166**）：
 >
-> > pandaData：A 股实时数据 MCP Server。NATS 推送行情 / Level2 / DDX 大单 / 资金流 / AI 选股。服务端 224 条目录（210 个独立接口），22 个开放接口，**提供免注册公共测试账号**，`pip install pandastock-mcp` 即用。
+> > pandaData：A 股市场数据应用研究。可从[在线测试入口](docs/online-data.md)查看请求类数据截面，编程接入使用自己的授权凭证。
 
 ### 4e. 2026-09-27 执行记录（本轮新增）
 

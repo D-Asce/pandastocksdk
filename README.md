@@ -60,27 +60,23 @@
 | [行情数据用推送还是轮询？附可运行压测脚本](docs/articles/04-推送vs轮询-zh.md) | 延迟量化方法 + 可复现 benchmark |
 | [为什么 A 股数据用 NATS 推送而不是 REST 轮询](docs/articles/02-why-nats-zh.md) | 实时数据架构的差异与取舍 |
 
-## 四、怎么拿到这些数据
+## 四、在线测试与查看数据
 
-提供 Python 客户端（MIT 开源），支持两种用法——脚本调用，或接入 Claude / Cursor 等 AI 工具辅助研究：
+从下表打开对应的数据页面，在「接口调用」区点击「测试」，即可查看示例参数和实际返回的数据截面，无需在 GitHub 获取测试账号。结果由文档站按示例参数返回，可能仅包含部分记录或时间范围，不代表全量数据。
 
-```bash
-pip install pandastock-mcp
-```
+| 数据 | 在线入口 |
+|---|---|
+| 单只个股实时行情 | [在线测试](http://120.26.45.202/#/api/get_ch_one_stock_real) |
+| 个股前复权日线 | [在线测试](http://120.26.45.202/#/api/get_ch_stock_front_day_history) |
+| 个股竞价分时 | [在线测试](http://120.26.45.202/#/api/get_ch_stock_auction_time_line) |
+| 市场资金流历史 | [在线测试](http://120.26.45.202/#/api/get_ch_market_fund_flow) |
+| 个股利润表 | [在线测试](http://120.26.45.202/#/api/get_ch_stock_income_statement) |
+| 港股指数实时行情 | [在线测试](http://120.26.45.202/#/api/get_hk_market_real) |
+| 美股个股实时行情 | [在线测试](http://120.26.45.202/#/api/get_us_stock_real) |
 
-```python
-from panda_stock import PandaStock
+[查看全部在线测试入口](docs/online-data.md) · [打开数据文档站](http://120.26.45.202/#/) · [Gitee 镜像](https://gitee.com/nutou123/pandastocksdk)
 
-ps = PandaStock(phone="pandastock", nid="pandastock")   # 免注册测试账号
-ps.connect_server()
-
-ps.get_ch_stock()                    # 全市场股票列表
-ps.get_ch_one_stock_real("600519")   # 单只实时行情
-ps.get_ch_stock_front_day_history("600519")  # 前复权日线
-```
-
-- 公共测试账号**按 IP 限频**，适合评估；正式使用请获取专属账号（微信：`onestock188` / `pandastock888`）
-- 国内直连（无需梯子）：https://gitee.com/nutou123/pandastocksdk
+在自己的程序中调用数据服务时，请使用自己获授权的凭证。
 
 ## 五、完整数据目录
 

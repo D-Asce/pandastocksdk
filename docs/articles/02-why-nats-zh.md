@@ -112,8 +112,8 @@ PandaStock 的数据通道分两层：
 ## 试试
 
 - 仓库：https://github.com/D-Asce/pandastocksdk
-- 接口清单：`INTERFACES.md`（224 条目录 / 210 个独立接口，22 开放）
-- 测试账号：`pandastock` / `pandastock`
+- [接口清单](../../INTERFACES.md)
+- [在线测试与查看数据截面](../online-data.md)
 
 ---
 
