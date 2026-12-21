@@ -6,6 +6,8 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+> **学习交流**：QQ `2727517694` · 微信 `pandastock888` / `onestock188`
+
 > **这个仓库在研究一个问题：拿到 A 股的完整数据之后，能做出什么？**
 >
 > 我们把 A 股市场能公开获取的数据整理成一套可持续更新的数据集——从分钟级行情、五档盘口，到逐笔委托还原、资金流、龙虎榜、财务报表，覆盖 A 股 / 港股 / 美股，并持续探讨这些数据在盯盘、研究与策略验证中的用法。
