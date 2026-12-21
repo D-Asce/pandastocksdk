@@ -74,7 +74,7 @@
 | 港股指数实时行情 | [在线测试](http://120.26.45.202/#/api/get_hk_market_real) |
 | 美股个股实时行情 | [在线测试](http://120.26.45.202/#/api/get_us_stock_real) |
 
-[查看全部在线测试入口](docs/online-data.md) · [打开数据文档站](http://120.26.45.202/#/) · [Gitee 镜像](https://gitee.com/nutou123/pandastocksdk)
+[查看全部 175 个在线测试入口](docs/online-data.md) · [打开数据文档站](http://120.26.45.202/#/) · [Gitee 镜像](https://gitee.com/nutou123/pandastocksdk)
 
 在自己的程序中调用数据服务时，请使用自己获授权的凭证。
 
