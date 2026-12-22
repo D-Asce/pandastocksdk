@@ -1,5 +1,7 @@
 # pandaData（PandaStock）— A 股数据应用研究
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-d-asce-pandastocksdk-680168ec/badge.svg)](https://www.tensorblock.co/mcp/servers/github-d-asce-pandastocksdk-680168ec)
+
 <!-- mcp-name: io.github.D-Asce/pandastocksdk -->
 
 [![PyPI version](https://img.shields.io/pypi/v/pandastock-mcp.svg)](https://pypi.org/project/pandastock-mcp/)
