@@ -1,0 +1,2762 @@
+[
+ {
+  "name": "get_ch_stock",
+  "title": "获取股票列表",
+  "description": "获取所有A股个股信息列表 获取全市场 A 股个股基础信息列表，返回以股票代码为键的映射，值包含股票名称、总股本、流通股本、上市日期，以及是否 ST、是否融资融券标的、是否沪深股通、是否沪深 300、当日是否除权除息等标志。",
+  "category": "个股数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_st_history",
+  "title": "每日ST股信息",
+  "description": "获取指定交易日ST个股列表 获取A股市场个历史交易日ST个股列表 date: 交易日日期",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "交易日期，格式：YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_real",
+  "title": "获取所有个股实时行情",
+  "description": "随时获取全量A股实时行情数据，返回所有个股的最新价、涨跌幅、成交量、盘口、市值等核心指标。 获取A股所有个股实时行情",
+  "category": "个股数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_one_stock_real",
+  "title": "获取单只个股实时行情",
+  "description": "查询单只个股实时行情，返回数据中包含该股的Level2大单数据、竞价金额、成交量涨速、委托情况等增强指标。 获取单一个股实时行情",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_minute_real",
+  "title": "个股实时分钟K线",
+  "description": "获取个股当日实时分钟成交数据，支持1分钟、5分钟、15分钟、30分钟、60分钟周期。 获取A股个股实时分钟",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   },
+   {
+    "name": "minute",
+    "type": "integer",
+    "required": true,
+    "desc": "分钟周期，可选值：1, 5, 15, 30, 60",
+    "example": "5"
+   }
+  ],
+  "example": {
+   "code": "600519",
+   "minute": "5"
+  }
+ },
+ {
+  "name": "get_ch_stock_minute_history",
+  "title": "个股1分钟数据",
+  "description": "获取个股1分钟数据，按年份加月份查询（date 传 20263 形式） 获取个股1分钟数据。按年份加月份查询，如查询2026年3月数据，date 传递为 20263",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   },
+   {
+    "name": "minute",
+    "type": "integer",
+    "required": true,
+    "desc": "分钟数，可指定1,5,15,30,60",
+    "example": "5"
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "年月字符串，格式为 20263",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "code": "600519",
+   "minute": "5",
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_time_line",
+  "title": "个股分时图",
+  "description": "获取指定个股的当日分时数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如:000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_time_line_yes",
+  "title": "个股昨日分时图",
+  "description": "获取指定个股昨天的分时图数据 获取指定个股上个交易日分时数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_five_days_time_line",
+  "title": "个股五日分时",
+  "description": "获取指定个股五日分时数据 获取指定个股最近 5 个交易日的分时（逐分钟）数据，用于多日分时走势对比。",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_auction_time_line",
+  "title": "个股竞价分时数据",
+  "description": "获取指定个股当日竞价分时数据 获取指定个股当日竞价分时图数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_front_day_history",
+  "title": "前复权日线",
+  "description": "获取指定个股前复权日线数据 获取个股前复权历史日线",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_front_week_history",
+  "title": "前复权周线",
+  "description": "获取指定个股前复权周线数据 获取个股前复权周线数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_front_month_history",
+  "title": "前复权月线",
+  "description": "获取指定个股前复权月线数据 获取个股前复权周线数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_back_day_history",
+  "title": "后复权日线",
+  "description": "获取指定个股后复权日线数据 获取A股个股前复权历史日线",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_back_week_history",
+  "title": "后复权周线",
+  "description": "获取指定个股后复权周线数据 获取个股后复权周线数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_back_month_history",
+  "title": "后复权月线",
+  "description": "获取指定个股后复权月线数据 获取个股后复权周线数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_transaction_real",
+  "title": "个股实时逐笔成交",
+  "description": "获取个股交易当天实时逐笔成交明细数据，包含时间、价格、成交量及买卖方向。 获取个股当日实时分笔",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_transaction_history",
+  "title": "历史分笔",
+  "description": "获取指定个股历史分笔个数。按照年份加月份进行查询 查询个股历史分笔",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   },
+   {
+    "name": "year",
+    "type": "string",
+    "required": true,
+    "desc": "年份"
+   },
+   {
+    "name": "month",
+    "type": "string",
+    "required": true,
+    "desc": "月份，为1-12的整数"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_ten_holders",
+  "title": "十大股东",
+  "description": "获取指定个股十大股东历史数据 获取个股十大股东历史数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_ten_circulating_holders",
+  "title": "十大流通股东",
+  "description": "获取指定个股 十大流通股东历史数据 获取个股十大流通股东历史数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_share_holder",
+  "title": "股东人数历史",
+  "description": "获取个股历史股东人数变化数据 获取个股股东人数历史变化数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_dividend_history",
+  "title": "个股除权除息历史",
+  "description": "获取指定个股除权除息历史 获取A股，个股除权除息历史信息",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_year_high_stock_dividend",
+  "title": "年度高送转/分红",
+  "description": "获取自然年内所有高送转，分红派息个股数据。数据从1992年至今，每日更新数据 获取A股， 自然年报告期所有高送转，派息个股列表",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "year",
+    "type": "string",
+    "required": true,
+    "desc": "年份，如 2026"
+   }
+  ],
+  "example": {}
+ },
+ {
+  "name": "get_ch_year_stock_lock_up",
+  "title": "年度解禁数据",
+  "description": "获取自然年内所有限售解禁个股信息，数据从2006年到2035年。定时更新 获取A股自然年内个股限售解禁数据，数据从2006年到2035年",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "year",
+    "type": "string",
+    "required": true,
+    "desc": "年份，如 2026"
+   }
+  ],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_block_trading",
+  "title": "大宗交易历史",
+  "description": "获取个股历史大宗交易数据 获取个股大宗交易历史",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_inc_or_dec",
+  "title": "增减持历史",
+  "description": "获取个股增减持历史数据 获取个股大宗交易历史",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_share_capital",
+  "title": "个股股本变化历史",
+  "description": "获取指定个股每个交易日股本情况。从个股上市到今日。每日更新 获取A股个股股本变化情况",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_pacs",
+  "title": "个股一致行动人信息",
+  "description": "获取A股个股一致行动人信息。一致行动人指通过协议、合作等途径扩大对上市公司表决权的一群人，数据包含一致行动组持股总量及各成员持股明细，数据从2013年至今 获取A股个股一致行动人信息",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_announce",
+  "title": "个股公告",
+  "description": "获取个股指定日期公告信息，如果返回数据为空，表示当天无公告。 获取个股指定日期公告",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码",
+    "example": "600519"
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式为：YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "code": "600519",
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_research_report",
+  "title": "个股研报",
+  "description": "获取个股指定日期研报信息。如果对应日期返回为空，则表示当日无研报数据 获取个股指定日期研报",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码",
+    "example": "600519"
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期。格式YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "code": "600519",
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_dark_rank_history",
+  "title": "历史暗盘资金",
+  "description": "获取某个交易日所有个股暗盘资金数据 获取个股历史暗盘资金数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_fund_flow_detail_history",
+  "title": "个股资金流明细历史",
+  "description": "获取指定个股历史资金流详细数据。目前数据从2010年到现在，该数据会定期更新 获取A股个股资金流详细历史数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_rz_buy_1_day",
+  "title": "1日融资买入排行",
+  "description": "获取近1日融资买入信息 获取近1日个股融资买入信息",
+  "category": "个股数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_rz_buy_5_day",
+  "title": "5日融资买入排行",
+  "description": "获取近5日融资买入信息 获取近5日个股融资买入信息",
+  "category": "个股数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_rz_buy_20_day",
+  "title": "20日融资买入排行",
+  "description": "获取近20日融资买入信息 获取近20日个股融资买入信息",
+  "category": "个股数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_chip_data",
+  "title": "获取个股实时筹码峰数据",
+  "description": "返回指定个股实时日线级别筹码峰数据 获取个股实时筹码峰分布数据",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_dark_rank",
+  "title": "日内实时暗盘资金",
+  "description": "获取交易日内所有个股实时暗盘资金数据 获取个股实时暗盘资金数据",
+  "category": "个股数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_primer_info",
+  "title": "主力评分数据",
+  "description": "获取指定个股主力成本及相关评分数据 查询个股主力及相关评分信息",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_attention_tank",
+  "title": "人气排名数据",
+  "description": "获取个股历史交易日内，在市场以及行业内人气排名数据 获取个股全市场及行业内部市场人气排名历史",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_fund_flow",
+  "title": "个股资金流",
+  "description": "获取指定个股历史资金流 获取个股历史资金流",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_none_day_history",
+  "title": "不复权日线",
+  "description": "获取指定个股不复权日线历史数据 获取个股不复权历史日线，数据含每日开高低收、成交量额与换手率。",
+  "category": "个股数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_concept",
+  "title": "获取概念板块列表",
+  "description": "获取A股概念板块列表 获取 A 股全部概念板块列表，返回每个概念板块的代码、名称及成分股代码列表。概念板块代码一般以 88 开头，形如 880946.SH。",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_industry",
+  "title": "获取行业板块列表",
+  "description": "获取A股概念板块列表 获取 A 股全部行业板块列表，返回每个行业板块的代码、名称及成分股代码列表。",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_concept_real",
+  "title": "获取概念板块实时行情",
+  "description": "随时获取所有概念板块实时行情数据，包括板块涨跌幅、成交量、成分股涨跌统计等关键指标。 获取A股概念板块实时行情",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_industry_real",
+  "title": "获取行业板块实时行情",
+  "description": "随时获取所有行业板块实时行情数据，包括板块涨跌幅、成交量、成分股涨跌统计等关键指标。 获取A股行业板块实时行情",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_concept_day_history",
+  "title": "概念板块日线",
+  "description": "获取概念版块日线数据 获取概念板块历史日线",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_concept_week_history",
+  "title": "概念板块周线",
+  "description": "获取概念板块周线数据 获取指定概念板块的周线（周 K）历史数据。",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "概念板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_concept_month_history",
+  "title": "概念板块月线",
+  "description": "获取概念板块月线数据 获取指定概念板块的月线（月 K）历史数据。",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "概念板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_industry_day_history",
+  "title": "行业板块日线",
+  "description": "获取行业版块日线数据 获取行业板块历史日线",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_industry_week_history",
+  "title": "行业板块周线",
+  "description": "获取行业板块周线数据 获取指定行业板块的周线（周 K）历史数据。",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "行业板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_industry_month_history",
+  "title": "行业板块月线",
+  "description": "获取行业板块月线数据 获取指定行业板块的月线（月 K）历史数据。",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "行业板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_sa_concept_list",
+  "title": "获取A数据源概念板块列表",
+  "description": "获取A数据源概念板块列表 获取A数据源概念板块列表，返回系统支持的全部概念板块基础信息，按板块代码索引。",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sa_concept_real",
+  "title": "获取A数据源概念板块实时行情",
+  "description": "获取A数据源概念板块实时行情 获取A数据源概念板块实时行情，返回全市场概念板块的最新行情数据，按概念板块代码索引，包含开盘价、最新价、最高/最低价、成交量、成交额等字段。",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sa_concept_day_k",
+  "title": "获取A数据源概念板块日K线",
+  "description": "获取A数据源概念板块日K线 获取指定A数据源概念板块的日K线历史数据，需传入板块代码（如 gn0700881）。",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_sa_industry_list",
+  "title": "获取A数据源行业板块列表",
+  "description": "获取A数据源行业板块列表 获取A数据源行业板块列表，返回系统支持的全部行业板块基础信息，按板块代码索引。",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sa_industry_real",
+  "title": "获取A数据源行业板块实时行情",
+  "description": "获取A数据源行业板块实时行情 获取A数据源行业板块实时行情，返回全市场行业板块的最新行情数据，按行业板块代码索引，字段与概念板块实时行情一致。",
+  "category": "板块数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sa_industry_day_k",
+  "title": "获取A数据源行业板块日K线",
+  "description": "获取A数据源行业板块日K线 获取指定A数据源行业板块的日K线历史数据，需传入行业板块代码（如 hy0330300）。",
+  "category": "板块数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_market_day_history",
+  "title": "指数日线",
+  "description": "获取指数日线数据，目前支持获取上证指数， 深证成指，创业板指，科创综指，科创50，北证50 获取指数历史日线",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "指数代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_market_week_history",
+  "title": "指数周线",
+  "description": "获取指定指数周线数据，目前支持获取上证指数， 深证成指，创业板指，科创综指，科创50，北证50 获取指数周线数据",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "指数代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_market_month_history",
+  "title": "指数月线",
+  "description": "获取指定指数月线数据，目前支持获取上证指数， 深证成指，创业板指，科创综指，科创50，北证50 获取指数月线数据",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "指数代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_hs300_constituent_weight_history",
+  "title": "沪深300成分股权重",
+  "description": "获取沪深300指数成分股，每月权重信息。数据从2015年1月到目前， 获取沪深300 成分股历史权重信息。数据范围从 2015年1月到现在",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式如 YYYY-MM",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_sz50_constituent_weight_history",
+  "title": "上证50成分股权重",
+  "description": "获取上证50指数成分股，每月权重信息。数据从2015年1月到目前， 获取上证50 成分股历史权重信息。数据范围从 2015年1月到现在",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式如 YYYY-MM",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_zz500_constituent_weight_history",
+  "title": "中证500成分股权重",
+  "description": "获取中证500指数成分股，每月权重信息。数据从2015年1月到目前， 获取中证500 成分股历史权重信息。数据范围从 2015年1月到现在",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式 YYYY-MM",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_zz1000_constituent_weight_history",
+  "title": "中证1000成分股权重",
+  "description": "获取中证1000指数成分股，每月权重信息。数据从2015年1月到目前， 获取中证1000 成分股历史权重信息。数据范围从 2015年1月到现在",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式  YYYY-MM",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_limit_up_down",
+  "title": "涨跌停数量历史",
+  "description": "获取交易日涨跌停数量历史数据 获取A股涨跌停数量历史数据",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_zd_map_history",
+  "title": "交易日涨跌分布时序数据",
+  "description": "返回指定交易日涨跌分布变化曲线数据，数据从2026年7月17日开始 获取指定交易日个股涨跌分布历史数据",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_zt_stock_history",
+  "title": "涨停股历史数据",
+  "description": "获取指定交易日涨停股信息 获取历史涨停个股详细信息",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期。格式：YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_lb_stock_history",
+  "title": "交易日涨停股信息",
+  "description": "获取指定交易日涨停股信息，包括连板晋级率等信息。数据从2024年4月开始 获取指定交易日涨停个股信息",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_lhb_data",
+  "title": "龙虎榜数据",
+  "description": "获取指定日期龙虎榜数据 获取指定日期的龙虎榜数据，即当日异动个股的营业部买卖席位明细。",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式 2026-03-01",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_limit_up_down_history",
+  "title": "交易日涨跌停时序数据",
+  "description": "返回指定交易日涨跌停数量变化曲线数据，数据从2026年7月17日开始 获取指定交易日个股涨跌停数量历史数据",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_sh_market_daily_info",
+  "title": "上交所每日统计信息",
+  "description": "获取上海证券交易所每日统计信息，包括上证A股，上证B股，科创板等。包含总成交量，成交额，换手率，pe等信息 获取上海证券交易所每个交易日汇总信息",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式 2026-03-01",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_sh_market_week_info",
+  "title": "上交所每周统计信息",
+  "description": "获取上海证券交易所每周统计信息，包括上证A股，上证B股，科创板等。包含总成交量，成交额，换手率，pe等信息 获取上海证券交易所每周汇总信息",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式 2026-03-01",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_sh_market_month_info",
+  "title": "上交所每月统计信息",
+  "description": "获取上海证券交易所每月统计信息，包括上证A股，上证B股，科创板等。包含总成交量，成交额，换手率，pe等信息 获取上海证券交易所每月汇总信息",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "月份，格式 2026-03",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_market_amount_curve_history",
+  "title": "交易日全天成交额数据",
+  "description": "获取指定交易全天成交额数据 获取全市场历史成交额曲线",
+  "category": "指数数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_market_pe_pb_day_history",
+  "title": "全市场PE/PB 日数据历史",
+  "description": "返回全市体市场PE，PB 历史数据，按日统计。在增量存储中 获取总体市场PE，PB 历史数据，按日统计",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_market_pe_pb_month_history",
+  "title": "全市场PE/PB 月数据历史",
+  "description": "返回全市体市场PE，PB 历史数据，按月统计 获取市场PE，PB 历史数据，按月统计",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_day_zd_count_history",
+  "title": "市场每个交易日涨跌平数量",
+  "description": "返回市场历史上每个交易日上涨，下跌，平盘数量 获取沪深京每个交易日涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sh_day_zd_count_history",
+  "title": "上证A股每个交易日涨跌平数量",
+  "description": "获取上证A股每个交易日，上涨，下跌，平盘数量 获取上证A股每个交易日涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sz_day_zd_count_history",
+  "title": "深圳A股每个交易日涨跌平数量",
+  "description": "获取深圳A股每个交易日，上涨，下跌，平盘数量 获取深圳A股每个交易日涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_cyb_day_zd_count_history",
+  "title": "创业板每个交易日涨跌平数量",
+  "description": "获取创业板每个交易日，上涨，下跌，平盘数量 获取创业板A股每个交易日涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kcb_day_zd_count_history",
+  "title": "科创板每个交易日涨跌平数量",
+  "description": "获取科创板每个交易日，上涨，下跌，平盘数量 获取科创板A股每个交易日涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_bj_day_zd_count_history",
+  "title": "北证每个交易日涨跌平数量",
+  "description": "获取北证每个交易日，上涨，下跌，平盘数量 获取北证A股每个交易日涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_week_zd_count_history",
+  "title": "市场每个交易周涨跌平数量",
+  "description": "返回市场历史上每个交易周上涨，下跌，平盘数量 获取沪深京每个交易周涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sh_week_zd_count_history",
+  "title": "上证A股每个交易周涨跌平数量",
+  "description": "返回上证A股历史上每个交易周上涨，下跌，平盘数量 获取上证A股每个交易周涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sz_week_zd_count_history",
+  "title": "深圳A股每个交易周涨跌平数量",
+  "description": "返回深圳A股历史上每个交易周上涨，下跌，平盘数量 获取深圳A股每个交易周涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_cyb_week_zd_count_history",
+  "title": "创业板每个交易周涨跌平数量",
+  "description": "返回创业板历史上每个交易周上涨，下跌，平盘数量 获取创业板A股每个交易周涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kcb_week_zd_count_history",
+  "title": "科创板每个交易周涨跌平数量",
+  "description": "返回科创板历史上每个交易周上涨，下跌，平盘数量 获取科创板A股每个交易周涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_bj_week_zd_count_history",
+  "title": "北证每个交易周涨跌平数量",
+  "description": "返回北证历史上每个交易周上涨，下跌，平盘数量 获取北证A股每个交易周涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_month_zd_count_history",
+  "title": "市场每个交易月涨跌平数量",
+  "description": "返回市场历史上每个交易月上涨，下跌，平盘数量 获取沪深京每个交易月涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sh_month_zd_count_history",
+  "title": "上证A股每个交易月涨跌平数量",
+  "description": "返回上证A股历史上每个交易月上涨，下跌，平盘数量 获取上证A股每个交易月涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sz_month_zd_count_history",
+  "title": "深圳A股每个交易月涨跌平数量",
+  "description": "返回深圳A股历史上每个交易月上涨，下跌，平盘数量 获取深圳A股每个交易月涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_cyb_month_zd_count_history",
+  "title": "创业板每个交易月涨跌平数量",
+  "description": "返回创业板历史上每个交易月上涨，下跌，平盘数量 获取创业板A股每个交易月涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kcb_month_zd_count_history",
+  "title": "科创板每个交易月涨跌平数量",
+  "description": "返回科创板历史上每个交易月上涨，下跌，平盘数量 获取科创板A股每个交易月涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_bj_month_zd_count_history",
+  "title": "北证每个交易月涨跌平数量",
+  "description": "返回北证历史上每个交易月上涨，下跌，平盘数量 获取北证A股每个交易月涨跌平数量历史",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_market_real",
+  "title": "获取指数实时行情",
+  "description": "随时获取六大指数（上证指数、深证成指、创业板指、科创综指、科创50、北证50）的实时行情数据。 获取A股指数当前行情",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_today_limit_up_down",
+  "title": "市场实时涨跌停数量",
+  "description": "获取实时个股涨跌停数量时序数据，包含涨停，跌停，非一字板涨停，炸板数量 获取实时个股涨跌停数量",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_market_zd_map",
+  "title": "市场实时涨跌分布时序数据",
+  "description": "获取市场实时涨跌分布时序数据 获取全市场涨跌分布",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_today_zt_stock",
+  "title": "涨停股实时信息",
+  "description": "实时获取当日涨停股详细信息 获取当日涨停个股详细信息",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_today_lb_stock",
+  "title": "市场实时涨停股列表",
+  "description": "获取实时涨停股列表，包含连板高度，连板晋级率等信息 获取实时涨停股列表",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_market_amount_curve",
+  "title": "市场全天实时成交额",
+  "description": "实时获取市场全天成交额实时数据，包含当天，昨天全天成交额数据 获取全市场实时成交额",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_rzrq_balance",
+  "title": "获取融资融券余额",
+  "description": "获取融资融券余额历史数据 获取融资融券余额历史数据，包含融资余额、融券余额、融资买入额、融券卖出量等指标。",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_all_market_bear_compare",
+  "title": "全市场买卖对比",
+  "description": "全市场全天买一，卖一金额对比 全市场买一，卖一总量对比",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sh_market_bear_compare",
+  "title": "上证买卖对比",
+  "description": "上海市场全天买一，卖一金额对比 上证买一，卖一总量对比",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sz_market_bear_compare",
+  "title": "深证买卖对比",
+  "description": "深圳市场全天买一，卖一金额对比 深证买一，卖一总量对比",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_cyb_market_bear_compare",
+  "title": "创业板买卖对比",
+  "description": "创业板全天买一，卖一金额对比 创业板买一，卖一总量对比",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kcb_market_bear_compare",
+  "title": "科创板买卖对比",
+  "description": "科创板全天买一，卖一金额对比 科创板买一，卖一总量对比",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_bj_market_bear_compare",
+  "title": "北证买卖对比",
+  "description": "北证全天买一，卖一金额对比 北证买一，卖一总量对比",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_market_fund_flow",
+  "title": "市场资金流历史",
+  "description": "获取市场总体资金流历史数据 获取市场历史资金流",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_calendar",
+  "title": "A股交易日历",
+  "description": "获取A股市场交易日历，标识每日是否开市 获取A股交易日历数据，按日期返回当天是否交易日（1=开市，0=休市）。",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_south_bound",
+  "title": "南向资金（港股通）",
+  "description": "获取南向资金（港股通）快照数据，含合计、分通道与分时序列 获取南向资金数据（沪港通/深港通南向交易），返回数据日期、快照时间、两通道合计与分通道的买入/卖出/净买入/成交额，以及每分钟累计分时序列。当前账号需开通 southBound 主题权限。",
+  "category": "指数数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_l2_data_cur_real",
+  "title": "获取Level2实时数据",
+  "description": "随时获取全量个股Level2高级行情数据，包括竞价金额、成交量涨速、委托/撤单/成交统计、主力资金流向等指标。 获取A股l2实时数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_ddx_data_cur_real",
+  "title": "获取大单数据(DDE)",
+  "description": "实时获取全量个股DDE大单数据，包含DDX/DDY/DDZ三大核心指标、各类资金（超大单/大单/中单/小单）的买卖比例和净流向。 获取A股ddx 实时数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_ddx_history",
+  "title": "获取个股历史大单历史数据",
+  "description": "获取个股DDE历史数据 获取A股市场个股DDX,DDY等level2数据历史 code: 个股代码",
+  "category": "Level2数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_ea_dde",
+  "title": "个股DDE实时数据",
+  "description": "获取所有个股DDE决策数据 获取dde 决策数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_thousand_level_order",
+  "title": "个股千档数据",
+  "description": "获取指定个股的千档盘口数据，包含每档详细挂单数据。注意每个档位挂单明细中，最多返回50笔挂单信息。支持获取可转债。 获取A股实时前档行情数据。支持获取可转债。",
+  "category": "Level2数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如:000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_big_order",
+  "title": "个股实时大单成交明细",
+  "description": "返回个股交易日当天实时成交大单明细 获取指定个股大单数据",
+  "category": "Level2数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_price_summarize",
+  "title": "个股l2分价成交明细",
+  "description": "实时返回个股l2 分价成交明细 获取指定个股分价",
+  "category": "Level2数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如：000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_price_summarize_history",
+  "title": "个股l2分价成交明细历史",
+  "description": "查询个股某个交易日l2 分价成交明细。数据从2026年7月13日开始存储 获取指定个股历史分价表",
+  "category": "Level2数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码。如：000001",
+    "example": "600519"
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "code": "600519",
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_l2_fund_flow_sa",
+  "title": "个股实时资金流数据",
+  "description": "获取个股level2实时超大单，大单，中单，小单净流入金额。超大单：单笔≥50万股 或 金额≥100万；大单：50万股> 单笔 ≥10万股  或者 100万> 金额≥ 20万；中单：10万股> 单笔 ≥ 2万股  或 20万> 金额≥ 4万；小单：单笔 < 2万股 或 金额 < 4万； 数据源A个股level2  实时资金流数据",
+  "category": "Level2数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_all_stock_fund_flow",
+  "title": "获取所有个股实时资金流列表",
+  "description": "获取所有个股实时资金流列表 获取所有个股实时资金流列表，返回全市场个股的资金流向排名数据，含大单净流入与主力资金流向指标。",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_all_market_l2_fund_flow",
+  "title": "市场实时资金流数据",
+  "description": "获取全市场实时资金流，返回分时累计净流入序列与买卖额明细 获取全市场实时资金流数据。返回 object，含 <code>minline</code>（当日 09:30~15:00 每分钟一条的累计净流入快照）与 <code>close_detail</code>（各档累计买入/卖出额明细）。",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sh_market_l2_fund_flow",
+  "title": "上证指数实时资金流数据",
+  "description": "上证指数实时资金流数据 获取上证指数实时资金流数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_sz_market_l2_fund_flow",
+  "title": "深圳市场实时资金流数据",
+  "description": "深圳市场实时资金流数据 获取深圳综指实时资金流数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_cyb_market_l2_fund_flow",
+  "title": "创业板实时资金流数据",
+  "description": "创业板实时资金流数据 获取创业板实时资金流数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kcb_market_l2_fund_flow",
+  "title": "科创板实时资金流数据",
+  "description": "科创板实时资金流数据 获取创业板实时资金流数据",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_fund_flow_source_d",
+  "title": "个股资金流(数据源D)",
+  "description": "获取全市场个股资金流数据（数据源D），含小单/中单/大单/超大单的买入与卖出金额。 获取全市场个股资金流数据（数据源D）。返回以股票代码为 key 的对象，包含最新价、昨收、累计成交额、集合竞价成交额，以及小单/中单/大单/超大单的累计买入与卖出金额。",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_dde_source_d",
+  "title": "个股DDE(数据源D)",
+  "description": "获取全市场个股 DDE 指标（数据源D），含 DDX/DDY/DDZ 及大单、中单、小单、超大单单差比例。 获取全市场个股 DDE 指标（数据源D）。返回以股票代码为 key 的对象，包含最新价、昨收、DDX/DDY/DDZ 及其 5 日/10 日值、DDX 连续为正天数、大单净额，以及大单/中单/小单/超大单的买卖占比与单差。",
+  "category": "Level2数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_income_statement",
+  "title": "利润表",
+  "description": "获取指定个股利润表历史数据 获取个股利润表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_cash_flow_statement",
+  "title": "现金流表",
+  "description": "获取指定个股现金流表历史数据 获取个股现金流表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_financial_indicators",
+  "title": "财务主表",
+  "description": "获取指定个股财务主表历史数据 获取个股财务指标表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_balance_sheet",
+  "title": "资产负债表",
+  "description": "获取指定个股资产负债表历史数据 获取个股资产负债表历史",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_auxiliary_data",
+  "title": "财务辅助表",
+  "description": "获取指定个股资历史财务信息辅助表 获取个股财务辅助指标表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_share_capital_and_shareholders",
+  "title": "股东表",
+  "description": "获取指定个股历史股本股东表 获取个股股本股东情况表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_stock_net_profit",
+  "title": "业绩预告",
+  "description": "获取全市场个股预告，预盈预亏信息 获取A股，个股业绩预告",
+  "category": "财务数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_si_stock_fin_key_indicators",
+  "title": "财务核心指标(数据源C)",
+  "description": "从C数据源获取个股财务核心指标（含盈利能力、成长能力、财务风险、营运能力等88项指标全量历史数据） 从C数据源获取个股财务核心指标",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_si_stock_fin_income_statements",
+  "title": "利润表(数据源C)",
+  "description": "从C数据源获取个股利润表全量历史数据，含营业总收入、营业总成本、各项费用、利润、每股收益等77项科目 从C数据源获取个股利润表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_si_stock_fin_balance_sheet",
+  "title": "资产负债表(数据源C)",
+  "description": "从C数据源获取个股资产负债表全量历史数据，含流动资产、非流动资产、流动负债、非流动负债、所有者权益等140项科目 从C数据源获取个股资产负债表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_si_stock_fin_cash_flow",
+  "title": "现金流表(数据源C)",
+  "description": "从C数据源获取个股现金流量表全量历史数据，含经营活动、投资活动、筹资活动三大现金流共61项科目 从C数据源获取个股现金流表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001.SZ",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_ea_stock_fin_key_indicators",
+  "title": "个股财务核心指标(数据源B)",
+  "description": "获取指定个股财务核心指标数据（数据源B），包含每股指标、盈利能力、增长能力、偿债能力、营运能力、员工与研发等指标，数据从上市至今 从B数据源获取个股财务核心指标",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_ea_stock_fin_balance_sheet",
+  "title": "个股资产负债表(数据源B)",
+  "description": "获取指定个股资产负债表数据（数据源B），包含总资产、固定资产、货币资金、应收账款、存货、总负债、应付账款、股东权益等，数据从上市至今 从B数据源获取个股资产负债表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_ea_stock_fin_income_statements",
+  "title": "个股利润表(数据源B)",
+  "description": "获取指定个股利润表数据（数据源B），包含营业总收入、营业总成本、销售费用、管理费用、财务费用、营业利润、净利润等，数据从上市至今 从B数据源获取个股利润表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_ea_stock_fin_cash_flow",
+  "title": "个股现金流量表(数据源B)",
+  "description": "获取指定个股现金流量表数据（数据源B），包含经营活动、投资活动、筹资活动现金流净额等，数据从上市至今 从B数据源获取个股现金流表",
+  "category": "财务数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_core_new",
+  "title": "重点资讯新闻",
+  "description": "获取指定日期重点资讯新闻 获取指定日期的核心新闻",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式如 2026-03-01",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_domestic_financial_news",
+  "title": "国内主要新闻",
+  "description": "获取指定日期国内资讯新闻 获取指定日期的国内主要新闻",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式 YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_global_financial_news",
+  "title": "国际主要新闻",
+  "description": "获取指定日期国际主要新闻 获取指定日期的国际主要新闻",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式：YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_options_news",
+  "title": "时评类新闻",
+  "description": "获取指定日期时评类新闻 获取指定日期时评新闻",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期，格式：YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_stock_month_news",
+  "title": "个股新闻",
+  "description": "获取个股指定年-月的新闻数据 获取指定年月A股个股新闻",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码，如 000001",
+    "example": "600519"
+   },
+   {
+    "name": "day",
+    "type": "string",
+    "required": true,
+    "desc": "年月，格式 2026-04",
+    "example": "2026-11-20"
+   }
+  ],
+  "example": {
+   "code": "600519",
+   "day": "2026-11-20"
+  }
+ },
+ {
+  "name": "get_ch_sn_kx",
+  "title": "财经快讯(数据源sn)",
+  "description": "获取指定日期快讯数据，包含正文全文、来源、标签、关联股票等信息。返回数据格式为Dict 获取A股市场快讯数据",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "查询日期，格式 YYYY-MM-DD",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_sa_kx",
+  "title": "财经快讯(数据源A)",
+  "description": "获取市场财经快讯(数据源A) 获取A股市场快讯数据",
+  "category": "新闻资讯",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "日期",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_kzz_cur_real",
+  "title": "获取可转债实时行情",
+  "description": "随时获取可转债全量实时行情数据，包括五档盘口、Level2资金流向、主力净买额、换手率等高级指标。 获取可转战当前实时数据",
+  "category": "可转债",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kzz_stock",
+  "title": "获取可转债列表",
+  "description": "获取所有可转债的基本信息列表，包括代码、名称、正股、转股价、溢价率、到期日等核心参数。 获取可转债列表",
+  "category": "可转债",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_kzz_stock_day_k",
+  "title": "可转债日K",
+  "description": "获取指定可转债的日K线历史数据。 获取指定可转债的日K线历史数据，按日期正序返回。包含开盘价、最高价、最低价、收盘价、昨收价、成交量（手）、成交额（元）与换手率。",
+  "category": "可转债",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "可转债代码（如 123104）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_etf_stock_list",
+  "title": "获取ETF基金列表",
+  "description": "获取ETF/LOF基金列表 获取中国市场ETF/LOF基金列表，含场内份额、场内规模、成立日期、运作费率及跟踪指数信息。",
+  "category": "ETF",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_etf_real",
+  "title": "获取ETF实时行情",
+  "description": "获取中国市场ETF实时行情 获取中国市场ETF/LOF实时行情，含最新价、当日高低、成交量额及五档买卖盘口，按基金代码索引。",
+  "category": "ETF",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_etf_day_k",
+  "title": "获取ETF日K线",
+  "description": "获取etf日K 获取指定ETF的日K线历史数据，需传入基金代码。",
+  "category": "ETF",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "ETF代码",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_gdp_yearly_growth",
+  "title": "中国年度GDP同比增长率",
+  "description": "获取中国年度GDP同比增长率，数据从2000年到现在 中国年度GDP同比增长率",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_gdp_quarter_rate",
+  "title": "中国季度GDP同比增长率",
+  "description": "数据从2014年到现在 中国季度GDP同比增长率",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_gdp_qoq_rate",
+  "title": "中国季度GDP环比增长率",
+  "description": "数据从2014年到现在 中国季度GDP环比增长率",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_gdp_quarter_value",
+  "title": "中国GDP 季度数据",
+  "description": "获取中国GDP 季度数据值 中国季度GDP 数据",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_gdp_year_value",
+  "title": "中国GDP年度值",
+  "description": "获取中国GDP 年度数据值 中国季度GDP年度值",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_hsbc_pmi_final",
+  "title": "汇丰制造业PMI终值 ",
+  "description": "汇丰中国制造业采购经理指数终值 汇丰（HSBC）中国制造业采购经理指数（PMI）终值。PMI 是反映宏观经济景气度的先行指标，50 为荣枯分水岭：高于 50 表示制造业扩张，低于 50 表示收缩。终值在初值公布后一周左右发布。",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_hsbc_pmi_preliminary",
+  "title": "汇丰制造业PMI初值",
+  "description": "汇丰中国采购经理指数初值（快于终值发布） 汇丰中国采购经理指数初值",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_electricity_use_history",
+  "title": "中国全社会用电量同比",
+  "description": "返回中国全社会用电量同比历史数据 中国宏观经济，全社会用电量同比",
+  "category": "宏观数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_swing_today",
+  "title": "当天严重异动个股",
+  "description": "获取A股市场当天严重异动个股列表，含异动规则、偏离值与触发状态。 获取A股市场当天严重异动个股列表。返回每只股票的名称、代码、当日涨跌幅、累计涨跌幅偏离值、统计窗口天数、异动规则、触发状态与停牌状态。",
+  "category": "特色数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_swing_history",
+  "title": "严重异动历史",
+  "description": "获取A股市场指定交易日的严重异动个股历史数据。 获取A股市场指定交易日的严重异动个股列表，字段与当天严重异动一致，额外返回股票代码（code）。非交易日或未到日期返回空数组。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "day",
+    "type": "string",
+    "required": true,
+    "desc": "交易日期（YYYY-MM-DD）",
+    "example": "2026-11-20"
+   }
+  ],
+  "example": {
+   "day": "2026-11-20"
+  }
+ },
+ {
+  "name": "get_ch_stock_multi_swing_today",
+  "title": "当天多次异动个股",
+  "description": "获取A股市场当天多次异动的个股列表，含累计偏离值与异动次数。 获取A股市场当天多次异动的个股列表。返回每只股票的名称、代码、数据日期、累计涨跌幅偏离值、异动次数、现价与当日涨跌幅。",
+  "category": "特色数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_gywt_today",
+  "title": "隔夜委托榜",
+  "description": "获取当日隔夜委托榜数据，含隔夜委托量、委托额与今昨委托比。 获取当日隔夜委托榜数据。返回每只股票的代码、名称、最新价、涨跌幅、隔夜委托量（手）、隔夜委托额（元）与今昨隔夜委托比。",
+  "category": "特色数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_gywt_history",
+  "title": "隔夜委托历史",
+  "description": "获取指定交易日的隔夜委托榜历史数据。 获取指定交易日的隔夜委托榜历史数据，字段与当日隔夜委托榜一致。非交易日或未到日期返回空数组。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "date",
+    "type": "string",
+    "required": true,
+    "desc": "交易日期（YYYY-MM-DD）",
+    "example": "20261120"
+   }
+  ],
+  "example": {
+   "date": "20261120"
+  }
+ },
+ {
+  "name": "get_ch_finance_calendar",
+  "title": "财经日历",
+  "description": "获取指定日期的财经日历事件，含起止时间、类型、主办方与城市。 获取指定日期的财经日历事件列表。返回事件名称、起止时间、类型、详情、主办方与城市/地区。content、sponsor、city 可能为空。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "day",
+    "type": "string",
+    "required": true,
+    "desc": "日期（YYYY-MM-DD）",
+    "example": "2026-11-20"
+   }
+  ],
+  "example": {
+   "day": "2026-11-20"
+  }
+ },
+ {
+  "name": "get_ch_stock_margin",
+  "title": "个股两融数据",
+  "description": "获取指定个股的融资融券历史数据，含两融余额、融资买入与净买入。 获取指定个股的融资融券历史数据，按日期倒序返回。包含两融余额、融资余额、融券余额、当日融资买入额、融券卖出量与融资净买入。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码（如 000001）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_sse_market_margin",
+  "title": "上交所两融数据",
+  "description": "获取SSE市场每日融资融券汇总数据。 获取SSE市场每日融资融券汇总数据。返回融资买入额、融资余额、融资偿还额、融券卖出量、融券余量、融券偿还量、融券余额与融资融券余额。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "day",
+    "type": "string",
+    "required": true,
+    "desc": "交易日期（YYYY-MM-DD）",
+    "example": "2026-11-20"
+   }
+  ],
+  "example": {
+   "day": "2026-11-20"
+  }
+ },
+ {
+  "name": "get_ch_szse_market_margin",
+  "title": "深交所两融数据",
+  "description": "获取SZSE市场每日融资融券汇总数据。 获取SZSE市场每日融资融券汇总数据。返回融资买入额、融资余额、融资偿还额、融券卖出量、融券余量、融券偿还量、融券余额与融资融券余额。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "day",
+    "type": "string",
+    "required": true,
+    "desc": "交易日期（YYYY-MM-DD）",
+    "example": "2026-11-20"
+   }
+  ],
+  "example": {
+   "day": "2026-11-20"
+  }
+ },
+ {
+  "name": "get_ch_stock_force_net_real",
+  "title": "个股主买净额(实时)",
+  "description": "获取全市场个股主买净额实时数据，含主买、主卖与净额。 获取全市场个股主买净额实时数据。返回以股票代码为 key 的对象，包含交易日期、主买金额、主卖金额与主力净额（单位均为元）。",
+  "category": "特色数据",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_stock_force_net_history",
+  "title": "个股主买净额(历史)",
+  "description": "获取指定个股、指定交易日的主买净额数据。 获取指定个股的主买净额历史数据（无需传日期，返回每日记录列表）。",
+  "category": "特色数据",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "个股代码（如 600519）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_real",
+  "title": "获取港股实时行情",
+  "description": "获取全量港股个股实时行情数据 获取港股个股实时行情",
+  "category": "港股行情",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_hk_market_real",
+  "title": "获取港股指数实时行情",
+  "description": "获取所有指数实时行情数据。包括恒生指数，恒生中企指数，恒生科技指数，恒生红筹指数 获取港股指数实时行情",
+  "category": "港股行情",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_hk_stock",
+  "title": "港股股票列表",
+  "description": "获取所有个股基础信息 获取港股个股列表",
+  "category": "港股行情",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_hk_stock_day_history",
+  "title": "港股个股历史日线",
+  "description": "获取指定个股日线数据 获取港股个股前复权日线数据",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_week_history",
+  "title": "港股个股历史周线",
+  "description": "获取指定个股周线数据 获取港股个股月线数据",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_month_history",
+  "title": "港股个股历史月线",
+  "description": "获取指定个股月线数据 获取港股个股月线数据",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_market_history",
+  "title": "港股指数历史日线",
+  "description": "获取指数日线数据，目前支持获取恒生指数，恒生中企指数，恒生科技指数，恒生红筹指数 获取港股指数日线数据",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股指数代码，如 HSI",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_market_week_history",
+  "title": "港股指数历史周线",
+  "description": "获取指数周线数据，目前支持获取恒生指数，恒生中企指数，恒生科技指数，恒生红筹指数 获取港股指数周线数据",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股指数代码，如 HSI",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_market_month_history",
+  "title": "港股指数历史月线",
+  "description": "获取指数月线数据，目前支持获取恒生指数，恒生中企指数，恒生科技指数，恒生红筹指数 获取港股指数月线数据",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股指数代码，如 HSI",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_main_fin_data",
+  "title": "港股主要财务指标",
+  "description": "获取指定个股历史主要财务指标数据 获取港股个股主要财务指标 code: 个股代码",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_balance_sheet",
+  "title": "港股资产负债表",
+  "description": "获取指定个股资产负债表历史 获取港股个股资产负债表 code: 个股代码",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_profit_statement",
+  "title": "港股利润表",
+  "description": "获取指定个股利润表历史 获取港股个股利润表 code: 个股代码",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_hk_stock_cash_flow",
+  "title": "港股现金流表",
+  "description": "获取指定个股现金流表历史 获取港股个股 code: 个股代码",
+  "category": "港股行情",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "港股个股代码，如 00700.HK",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_us_market_real",
+  "title": "获取美股指数实时行情",
+  "description": "随时获取美股指数实时行情数据。 获取美股指数实时行情",
+  "category": "美股行情",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_us_stock_real",
+  "title": "获取美股个股实时行情",
+  "description": "随时获取美股个股实时行情数据。 获取美股个股实时行情",
+  "category": "美股行情",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_concept_classified_source_d",
+  "title": "概念板块列表",
+  "description": "获取A股概念板块列表（数据源D），含板块简介、成分股列表与数量。 获取A股全部概念板块的基础信息（数据源D）。返回每个板块的代码、名称、简介、成分股代码列表与数量、起始日期、更新日期。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_concept_real_source_d",
+  "title": "概念板块实时行情",
+  "description": "获取A股概念板块实时行情（数据源D），返回板块列表及最新价、涨跌、成交量、成交额。 获取A股概念板块实时行情（数据源D）。返回板块实时行情数组，每项包含现价、昨收价、当日最高/最低价、成交量（手）、成交额（元）。收盘后为空数组。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_concept_day_k_source_d",
+  "title": "概念板块日线",
+  "description": "获取指定概念板块的日K线历史数据（数据源D）。 获取指定概念板块的日K线历史数据（数据源D），按日期正序返回。",
+  "category": "数据源D",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码（如 90.BK0425）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_industry_classified_source_d",
+  "title": "行业板块列表",
+  "description": "获取A股行业板块列表（数据源D），含成分股列表与数量。 获取A股全部行业板块的基础信息（数据源D）。返回每个板块的代码、名称、成分股代码列表与数量、起始日期、更新日期；profile 字段当前为空。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_industry_real_source_d",
+  "title": "行业板块实时行情",
+  "description": "获取A股行业板块实时行情（数据源D），返回板块列表及最新价、成交量、成交额。 获取A股行业板块实时行情（数据源D）。返回板块实时行情数组，每项包含现价、昨收价、当日最高/最低价、成交量（手）、成交额（元）。收盘后为空数组。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_industry_day_k_source_d",
+  "title": "行业板块日线",
+  "description": "获取指定行业板块的日K线历史数据（数据源D）。 获取指定行业板块的日K线历史数据（数据源D），按日期正序返回。",
+  "category": "数据源D",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码（如 90.BK0420）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_region_classified_source_d",
+  "title": "地域板块列表",
+  "description": "获取A股地域板块列表（数据源D），含成分股列表与数量。 获取A股地域板块列表（数据源D），含成分股列表与数量。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_region_real_source_d",
+  "title": "地域板块实时行情",
+  "description": "获取A股地域板块实时行情（数据源D）。收盘后为空数组。 获取A股地域板块实时行情（数据源D）。收盘后为空数组。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_region_day_k_source_d",
+  "title": "地域板块日线",
+  "description": "获取指定地域板块的日K线历史数据（数据源D）。 获取指定地域板块的日K线历史数据（数据源D）。",
+  "category": "数据源D",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码（如 90.BK0145）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ },
+ {
+  "name": "get_ch_strategy_classified_source_d",
+  "title": "主题板块列表",
+  "description": "获取A股主题板块列表（数据源D），含简介、成分股列表与数量。 获取A股主题板块列表（数据源D），含简介、成分股列表与数量。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_strategy_real_source_d",
+  "title": "主题板块实时行情",
+  "description": "获取A股主题板块实时行情（数据源D）。收盘后为空数组。 获取A股主题板块实时行情（数据源D）。收盘后为空数组。",
+  "category": "数据源D",
+  "params": [],
+  "example": {}
+ },
+ {
+  "name": "get_ch_strategy_day_k_source_d",
+  "title": "主题板块日线",
+  "description": "获取指定主题板块的日K线历史数据（数据源D）。 获取指定主题板块的日K线历史数据（数据源D）。",
+  "category": "数据源D",
+  "params": [
+   {
+    "name": "code",
+    "type": "string",
+    "required": true,
+    "desc": "板块代码（如 90.BK0498）",
+    "example": "600519"
+   }
+  ],
+  "example": {
+   "code": "600519"
+  }
+ }
+]
